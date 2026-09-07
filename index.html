@@ -148,11 +148,6 @@
     </style>
   </head>
   <body>
-    <!-- Page Loading Spinner -->
-    <div id="pageLoader" class="page-loader" aria-live="polite" aria-busy="true">
-      <div class="page-loader-spinner" role="status" aria-label="Memuat halaman"></div>
-    </div>
-
     <!-- NAVIGASI UTAMA -->
     <nav class="navbar navbar-expand-lg navbar-custom navbar-dark">
       <div class="container">
@@ -265,6 +260,7 @@
 
     <!-- Helper Loading -->
     <script src="assets/js/loading.js"></script>
+    <script src="assets/js/utils.js"></script>
 
     <!-- Script Fetch Data & Render UI -->
     <script>
@@ -282,8 +278,12 @@
         }
 
         try {
-          // 1. Fetch data profile dan render ke Hero (Nama, Tagline, dan Foto)
-          const profile = await Store.getProfile();
+          // Ambil data profile & projects dari Supabase SECARA BERSAMAAN
+          // (Promise.all) supaya beranda tidak menunggu satu per satu —
+          // mempercepat waktu tampil saat koneksi lambat.
+          const [profile, projects] = await Promise.all([Store.getProfile(), Store.getProjects()]);
+
+          // 1. Render Hero (Nama, Tagline, dan Foto)
           if (profile) {
             const heroTitle = document.getElementById("heroTitle");
             const heroTagline = document.getElementById("heroTagline");
@@ -313,16 +313,12 @@
             PageLoading.revealContent("heroSkeleton", "heroContent");
           }
 
-          // 2. Fetch data projects dan render ke Project Terbaru
-          const projects = await Store.getProjects();
-
+          // 2. Render Project Terbaru
           if (projects && projects.length > 0) {
             const recentProjects = projects.slice(0, 3);
 
             latestProjectsRow.innerHTML = recentProjects
               .map((project) => {
-                const techList = Array.isArray(project.technologies) ? project.technologies : project.technologies ? project.technologies.split(",") : [];
-
                 const imageUrl = project.image_url || "https://via.placeholder.com/600x400?text=No+Image";
 
                 return `
@@ -331,9 +327,9 @@
                     <img src="${imageUrl}" class="card-img-top" alt="${project.title || "Project"}" style="height: 200px; object-fit: cover;">
                     <div class="card-body d-flex flex-column">
                       <h5 class="card-title fw-bold">${project.title || "Tanpa Judul"}</h5>
-                      <p class="card-text custom-text-muted flex-grow-1">${project.description || ""}</p>
+                      <p class="card-text custom-text-muted flex-grow-1 desc-scroll">${project.description || ""}</p>
                       <div class="mb-3">
-                        ${techList.map((tech) => `<span class="badge bg-secondary me-1">${tech.trim()}</span>`).join("")}
+                        ${AppUtils.techBadgesHtml(project.technologies, "badge bg-secondary me-1")}
                       </div>
                       <a href="project-detail.html?id=${project.id}" class="custom-link fw-bold text-decoration-none">Selengkapnya &rarr;</a>
                     </div>
@@ -355,10 +351,6 @@
         } catch (err) {
           console.error("Gagal memuat data beranda:", err);
           if (latestProjectsEmpty) latestProjectsEmpty.classList.remove("d-none");
-        } finally {
-          if (window.PageLoading) {
-            PageLoading.hidePageLoader();
-          }
         }
       });
     </script>

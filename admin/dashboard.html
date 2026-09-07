@@ -185,49 +185,87 @@
 
       <!-- Baris Kartu Statistik -->
       <div id="dashboardStatsSkeleton" class="skeleton-wrap row g-4 mb-5">
-        <div class="col-md-4">
+        <div class="col-6 col-md-3">
           <div class="card card-stat p-4 text-center">
             <div class="skeleton skeleton-stat mb-2"></div>
             <div class="skeleton skeleton-text sm mx-auto" style="width: 60%"></div>
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-6 col-md-3">
           <div class="card card-stat p-4 text-center">
             <div class="skeleton skeleton-stat mb-2"></div>
             <div class="skeleton skeleton-text sm mx-auto" style="width: 70%"></div>
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-6 col-md-3">
           <div class="card card-stat p-4 text-center">
             <div class="skeleton skeleton-stat mb-2"></div>
             <div class="skeleton skeleton-text sm mx-auto" style="width: 65%"></div>
           </div>
         </div>
+        <div class="col-6 col-md-3">
+          <div class="card card-stat p-4 text-center">
+            <div class="skeleton skeleton-stat mb-2"></div>
+            <div class="skeleton skeleton-text sm mx-auto" style="width: 55%"></div>
+          </div>
+        </div>
       </div>
       <div id="dashboardStatsContent" class="row g-4 mb-5 is-loading-content">
-        <div class="col-md-4">
+        <div class="col-6 col-md-3">
           <div class="card card-stat p-4">
             <h2 class="fw-bold mb-0" id="statTotalProjects">0</h2>
             <h6 class="custom-text-muted text-uppercase fw-semibold">Total Proyek</h6>
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-6 col-md-3">
           <div class="card card-stat p-4">
             <h2 class="fw-bold mb-0" id="statLatestMessages">0</h2>
             <h6 class="custom-text-muted text-uppercase fw-semibold">Pesan 7 Hari Terakhir</h6>
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-6 col-md-3">
           <div class="card card-stat p-4">
             <h2 class="fw-bold mb-0" id="statTotalMessages">0</h2>
             <h6 class="custom-text-muted text-uppercase fw-semibold">Total Pesan Masuk</h6>
           </div>
         </div>
+        <div class="col-6 col-md-3">
+          <div class="card card-stat p-4">
+            <h2 class="fw-bold mb-0" id="statVisitorCount">0</h2>
+            <h6 class="custom-text-muted text-uppercase fw-semibold">Pengunjung Website</h6>
+          </div>
+        </div>
       </div>
 
-      <div class="content-box p-4 shadow-sm">
+      <div class="content-box p-4 shadow-sm mb-4">
         <h4 class="fw-bold">Selamat Datang, <span id="welcomeUsername">Admin</span></h4>
         <p class="custom-text-muted mb-0">Gunakan menu di sebelah kiri untuk mengelola konten website portofolio utama Anda secara dinamis.</p>
+      </div>
+
+      <!-- Ringkasan Aktivitas Terbaru -->
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="content-box p-4 shadow-sm h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Pesan Terbaru</h5>
+              <a href="/admin/messages" class="small custom-text-muted text-decoration-none">Lihat semua &rarr;</a>
+            </div>
+            <div id="recentMessagesList">
+              <p class="custom-text-muted small mb-0">Memuat...</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="content-box p-4 shadow-sm h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Project Terbaru</h5>
+              <a href="/admin/projects" class="small custom-text-muted text-decoration-none">Lihat semua &rarr;</a>
+            </div>
+            <div id="recentProjectsList">
+              <p class="custom-text-muted small mb-0">Memuat...</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -238,6 +276,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../assets/js/store.js"></script>
     <script src="../assets/js/loading.js"></script>
+    <script src="../assets/js/utils.js"></script>
 
     <!-- SCRIPT TEMA & NAVIGASI (+ GUARD LOGIN & STATISTIK DINAMIS) -->
     <script>
@@ -307,8 +346,9 @@
         }
 
         try {
-          // Ambil data Proyek & Pesan dari Supabase secara bersamaan
-          const [projects, messages] = await Promise.all([Store.getProjects(), Store.getMessages()]);
+          // Ambil data Proyek, Pesan & Admin dari Supabase secara BERSAMAAN
+          // (Promise.all) supaya dashboard tidak menunggu satu per satu.
+          const [projects, messages, admins] = await Promise.all([Store.getProjects(), Store.getMessages(), Store.getAdmins()]);
 
           // Hitung tanggal 7 hari yang lalu
           var sevenDaysAgo = new Date();
@@ -318,15 +358,59 @@
           const statProjects = document.getElementById("statTotalProjects");
           const statMessages = document.getElementById("statTotalMessages");
           const statLatest = document.getElementById("statLatestMessages");
+          const statAdmins = document.getElementById("statTotalAdmins");
 
           if (statProjects) statProjects.textContent = projects.length;
           if (statMessages) statMessages.textContent = messages.length;
+          if (statAdmins) statAdmins.textContent = admins.length;
           if (statLatest) {
             // Filter pesan berdasarkan timestamp Supabase (created_at)
             statLatest.textContent = messages.filter(function (m) {
               var msgDate = new Date(m.created_at || m.tanggal);
               return msgDate >= sevenDaysAgo;
             }).length;
+          }
+
+          // Ringkasan 5 Pesan Terbaru
+          const recentMessagesList = document.getElementById("recentMessagesList");
+          if (recentMessagesList) {
+            const recentMessages = messages.slice(0, 5);
+            if (recentMessages.length === 0) {
+              recentMessagesList.innerHTML = '<p class="custom-text-muted small mb-0">Belum ada pesan masuk.</p>';
+            } else {
+              recentMessagesList.innerHTML = recentMessages
+                .map(function (m) {
+                  const nama = AppUtils.escapeHtml(m.name || m.nama || "Tanpa Nama");
+                  const pesan = AppUtils.escapeHtml((m.message || m.pesan || "").slice(0, 70));
+                  return (
+                    '<div class="d-flex justify-content-between align-items-start py-2 border-bottom">' +
+                    '<div class="me-2"><div class="fw-semibold small">' +
+                    nama +
+                    '</div><div class="custom-text-muted small">' +
+                    pesan +
+                    (pesan.length >= 70 ? "…" : "") +
+                    "</div></div></div>"
+                  );
+                })
+                .join("");
+            }
+          }
+
+          // Ringkasan 5 Project Terbaru
+          const recentProjectsList = document.getElementById("recentProjectsList");
+          if (recentProjectsList) {
+            const recentProjects = projects.slice(0, 5);
+            if (recentProjects.length === 0) {
+              recentProjectsList.innerHTML = '<p class="custom-text-muted small mb-0">Belum ada project.</p>';
+            } else {
+              recentProjectsList.innerHTML = recentProjects
+                .map(function (p) {
+                  const title = AppUtils.escapeHtml(p.title || p.nama || "Tanpa Judul");
+                  const techHtml = AppUtils.techBadgesHtml(p.technologies, "badge bg-secondary me-1 mb-1") || '<span class="custom-text-muted small">—</span>';
+                  return '<div class="d-flex justify-content-between align-items-start py-2 border-bottom">' + '<div class="me-2"><div class="fw-semibold small">' + title + '</div><div class="mt-1">' + techHtml + "</div></div></div>";
+                })
+                .join("");
+            }
           }
         } catch (error) {
           console.error("Gagal memuat statistik dashboard:", error);

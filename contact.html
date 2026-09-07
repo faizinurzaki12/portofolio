@@ -166,11 +166,6 @@
     </style>
   </head>
   <body>
-    <!-- Page Loading Spinner -->
-    <div id="pageLoader" class="page-loader" aria-live="polite" aria-busy="true">
-      <div class="page-loader-spinner" role="status" aria-label="Memuat halaman"></div>
-    </div>
-
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-custom navbar-dark">
       <div class="container">
@@ -242,12 +237,7 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", async () => {
-        // 1. Matikan Loading Spinner
-        if (window.PageLoading && typeof PageLoading.pageReady === "function") {
-          PageLoading.pageReady();
-        }
-
-        // 2. Load Tautan Kontak & Medsos dari Admin (Supabase)
+        // Load Tautan Kontak & Medsos dari Admin (Supabase)
         try {
           const profile = await Store.getProfile();
           const linksContainer = document.getElementById("socialLinksContainer");
@@ -255,19 +245,29 @@
           if (profile && linksContainer) {
             let boxesHTML = "";
 
-            // Custom list kontak & sosial media dari data profil
+            // Bentuk link WhatsApp dari nomor / link yang disimpan admin
+            function buildWhatsappLink(raw) {
+              if (!raw) return "";
+              const val = String(raw).trim();
+              if (/^https?:\/\//i.test(val)) return val;
+              const digits = val.replace(/[^0-9]/g, "");
+              return digits ? `https://wa.me/${digits}` : "";
+            }
+
+            const waLink = buildWhatsappLink(profile.whatsapp || profile.wa);
+
+            // Hanya 3 kontak yang ditampilkan: GitHub, Instagram, WhatsApp
             const links = [
-              { label: "Email", val: profile.email, prefix: "mailto:", icon: "✉" },
               { label: "GitHub", val: profile.github || profile.github_url, prefix: "", icon: "💻" },
-              { label: "LinkedIn", val: profile.linkedin || profile.linkedin_url, prefix: "", icon: "💼" },
               { label: "Instagram", val: profile.instagram || profile.instagram_url, prefix: "", icon: "📷" },
+              { label: "WhatsApp", val: waLink, prefix: "", icon: "💬" },
             ];
 
             links.forEach((item) => {
               if (item.val) {
                 const href = item.prefix ? `${item.prefix}${item.val}` : item.val;
                 boxesHTML += `
-                  <div class="col-6 col-md-3">
+                  <div class="col-6 col-md-4">
                     <a href="${href}" target="_blank" rel="noopener noreferrer" class="contact-box shadow-sm text-center justify-content-center">
                       <span class="fs-6">${item.icon}</span>
                       <strong class="small">${item.label}</strong>

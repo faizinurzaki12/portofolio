@@ -302,4 +302,52 @@ const Store = {
       return { data: null, error: err };
     }
   },
+
+  // ------------------------------------------------------------------------
+  // PENGUNJUNG WEBSITE (VISIT TRACKING)
+  // ------------------------------------------------------------------------
+
+  // Dipanggil otomatis (lihat IIFE di bawah) setiap ada kunjungan baru ke
+  // halaman publik. Disimpan ke tabel "site_visits" (satu baris per kunjungan).
+  async logVisit() {
+    try {
+      const { error } = await _supabase.from("site_visits").insert([{}]);
+      if (error) throw error;
+    } catch (err) {
+      // Diam-diam gagal (mis. tabel belum dibuat) — tidak boleh mengganggu halaman publik
+      console.warn("Gagal mencatat kunjungan:", err.message || err);
+    }
+  },
+
+  // Dipakai Dashboard Admin untuk menampilkan total pengunjung
+  async getVisitCount() {
+    try {
+      const { count, error } = await _supabase.from("site_visits").select("*", { count: "exact", head: true });
+      if (error) throw error;
+      return count || 0;
+    } catch (err) {
+      console.error("Get Visit Count Error:", err);
+      return 0;
+    }
+  },
 };
+
+// --------------------------------------------------------------------------
+// Auto-tracking: catat satu kunjungan per sesi browser, HANYA untuk halaman
+// publik (bukan halaman /admin/ dan bukan /login), supaya statistik
+// pengunjung di dashboard tidak bercampur dengan aktivitas admin sendiri.
+// --------------------------------------------------------------------------
+(function trackSiteVisit() {
+  try {
+    var path = window.location.pathname;
+    var isAdminArea = path.indexOf("/admin") !== -1 || path.indexOf("/login") !== -1;
+    if (isAdminArea) return;
+
+    if (sessionStorage.getItem("visit_logged")) return;
+    sessionStorage.setItem("visit_logged", "1");
+
+    Store.logVisit();
+  } catch (e) {
+    // Abaikan (mis. sessionStorage diblokir browser)
+  }
+})();

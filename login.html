@@ -6,7 +6,6 @@
     <title>Login - Admin Panel</title>
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/loading.css" />
 
     <style>
       /* SKEMA WARNA TERANG (DEFAULT) */
@@ -150,11 +149,6 @@
     </style>
   </head>
   <body>
-    <!-- Page Loading Spinner -->
-    <div id="pageLoader" class="page-loader" aria-live="polite" aria-busy="true">
-      <div class="page-loader-spinner" role="status" aria-label="Memuat halaman"></div>
-    </div>
-
     <!-- Tombol Dark/Light Mode -->
     <button type="button" class="theme-toggle-floating" id="themeToggleBtn" aria-label="Mode Gelap">
       <span id="themeIcon">☾</span>
@@ -192,14 +186,6 @@
 
     <!-- 1. Bootstrap JS Bundle CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- 2. Loading Script -->
-    <script src="assets/js/loading.js"></script>
-    <script>
-      if (window.PageLoading && typeof PageLoading.pageReady === "function") {
-        PageLoading.pageReady();
-      }
-    </script>
 
     <!-- 3. Supabase SDK DULUAN sebelum Store.js -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

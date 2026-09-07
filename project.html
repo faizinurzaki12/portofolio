@@ -136,11 +136,6 @@
     </style>
   </head>
   <body>
-    <!-- Page Loading Spinner -->
-    <div id="pageLoader" class="page-loader" aria-live="polite" aria-busy="true">
-      <div class="page-loader-spinner" role="status" aria-label="Memuat halaman"></div>
-    </div>
-
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-custom navbar-dark">
       <div class="container">
@@ -234,6 +229,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/js/store.js"></script>
     <script src="assets/js/loading.js"></script>
+    <script src="assets/js/utils.js"></script>
 
     <script>
       document.addEventListener("DOMContentLoaded", async () => {
@@ -276,11 +272,7 @@
 
           paginatedProjects.forEach((project) => {
             const rawTags = project.tags || project.technologies || [];
-            const tagsArray = Array.isArray(rawTags) ? rawTags : String(rawTags).split(",");
-            const tagsHtml = tagsArray
-              .filter((t) => t.trim() !== "")
-              .map((tag) => `<span class="tech-badge-public">${tag.trim()}</span>`)
-              .join("");
+            const tagsHtml = AppUtils.techBadgesHtml(rawTags, "tech-badge-public");
 
             const projectImage = project.image || project.image_url || "https://via.placeholder.com/600x400?text=No+Image";
             const detailUrl = `project-detail-p.html?id=${project.id}`;
@@ -300,7 +292,7 @@
                       <h3 class="h5 card-title fw-bold mb-2">
                         <a href="${detailUrl}" class="text-decoration-none text-reset">${project.title || "Tanpa Judul"}</a>
                       </h3>
-                      <p class="custom-text-muted small mb-3 text-truncate-3">${project.description || ""}</p>
+                      <p class="custom-text-muted small mb-3 desc-scroll">${project.description || ""}</p>
                       
                       <div class="mb-3">
                         ${tagsHtml}

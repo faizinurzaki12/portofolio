@@ -114,11 +114,6 @@
     </style>
   </head>
   <body>
-    <!-- Page Loading Spinner -->
-    <div id="pageLoader" class="page-loader" aria-live="polite" aria-busy="true">
-      <div class="page-loader-spinner" role="status" aria-label="Memuat halaman"></div>
-    </div>
-
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-custom navbar-dark">
       <div class="container">
@@ -261,11 +256,6 @@
           // Sembunyikan Skeleton Loader & Tampilkan Konten
           if (skeletonEl) skeletonEl.classList.add("d-none");
           if (contentEl) contentEl.classList.remove("d-none");
-
-          // Matikan indikator Page Loader jika ada
-          if (window.PageLoading && typeof PageLoading.pageReady === "function") {
-            PageLoading.pageReady();
-          }
         }
       });
 

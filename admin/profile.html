@@ -142,11 +142,6 @@
     </style>
   </head>
   <body>
-    <!-- Page Loading Spinner -->
-    <div id="pageLoader" class="page-loader" aria-live="polite" aria-busy="true">
-      <div class="page-loader-spinner" role="status" aria-label="Memuat halaman"></div>
-    </div>
-
     <!-- SIDEBAR UTAMA ADMIN -->
     <div class="sidebar d-flex flex-column justify-content-between pb-3" id="adminSidebar">
       <div>
@@ -277,10 +272,11 @@
               <input type="url" class="form-control" id="github_url" placeholder="https://github.com/username" />
             </div>
 
-            <!-- FIELD: linkedin_url -->
+            <!-- FIELD: whatsapp -->
             <div class="col-md-4 mb-3">
-              <label for="linkedin_url" class="form-label fw-semibold">LinkedIn URL</label>
-              <input type="url" class="form-control" id="linkedin_url" placeholder="https://linkedin.com/in/username" />
+              <label for="whatsapp" class="form-label fw-semibold">Nomor / Link WhatsApp</label>
+              <input type="text" class="form-control" id="whatsapp" placeholder="62812xxxxxxx atau https://wa.me/62812xxxxxxx" />
+              <div class="form-text custom-text-muted">Cukup nomor (diawali kode negara) atau link wa.me lengkap.</div>
             </div>
 
             <!-- FIELD: instagram_url -->
@@ -302,6 +298,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../assets/js/store.js"></script>
     <script src="../assets/js/loading.js"></script>
+    <script src="../assets/js/utils.js"></script>
 
     <script>
       // GUARD: Hanya user yang sudah login yang boleh mengakses halaman ini
@@ -379,7 +376,7 @@
             var elEmail = document.getElementById("email");
             var elSkills = document.getElementById("skills");
             var elGithub = document.getElementById("github_url");
-            var elLinkedin = document.getElementById("linkedin_url");
+            var elWhatsapp = document.getElementById("whatsapp");
             var elInstagram = document.getElementById("instagram_url");
 
             if (elNama) elNama.value = currentProfile.name || currentProfile.nama || "";
@@ -389,7 +386,7 @@
             if (elEmail) elEmail.value = currentProfile.email || "";
             if (elSkills) elSkills.value = currentProfile.skills || "";
             if (elGithub) elGithub.value = currentProfile.github || "";
-            if (elLinkedin) elLinkedin.value = currentProfile.linkedin || "";
+            if (elWhatsapp) elWhatsapp.value = currentProfile.whatsapp || currentProfile.wa || "";
             if (elInstagram) elInstagram.value = currentProfile.instagram || "";
 
             var fotoPreview = document.getElementById("fotoPreview");
@@ -410,15 +407,16 @@
         }
       }
 
-      // Preview Foto Profil saat memilih file baru
+      // Preview Foto Profil saat memilih file baru (otomatis dikompres ke ukuran KB)
       var fotoInput = document.getElementById("foto_profil");
       if (fotoInput) {
         fotoInput.addEventListener("change", function (e) {
           var file = e.target.files[0];
-          if (file) {
-            var reader = new FileReader();
-            reader.onload = function (ev) {
-              fotoDataUrl = ev.target.result;
+          if (!file) return;
+
+          AppUtils.compressImageFile(file, { maxWidth: 500, maxHeight: 500, targetKB: 200 })
+            .then(function (compressedDataUrl) {
+              fotoDataUrl = compressedDataUrl;
               var fp = document.getElementById("fotoPreview");
               var fph = document.getElementById("fotoPlaceholder");
               if (fp && fph) {
@@ -426,9 +424,11 @@
                 fp.classList.remove("d-none");
                 fph.classList.add("d-none");
               }
-            };
-            reader.readAsDataURL(file);
-          }
+            })
+            .catch(function (err) {
+              console.error("Gagal mengompres foto:", err);
+              alert("Gagal memproses foto: " + (err.message || "Terjadi kesalahan."));
+            });
         });
       }
 
@@ -454,7 +454,7 @@
             email: document.getElementById("email").value.trim(),
             skills: document.getElementById("skills").value.trim(),
             github: document.getElementById("github_url").value.trim(),
-            linkedin: document.getElementById("linkedin_url").value.trim(),
+            whatsapp: document.getElementById("whatsapp").value.trim(),
             instagram: document.getElementById("instagram_url").value.trim(),
             avatar: fotoDataUrl || "",
           };
@@ -488,16 +488,10 @@
         });
       }
 
-      // Inisialisasi awal saat halaman dimuat
-      if (window.PageLoading && typeof PageLoading.withLoading === "function") {
-        PageLoading.withLoading(async function () {
-          await loadProfileData();
-        });
-      } else {
-        document.addEventListener("DOMContentLoaded", async function () {
-          await loadProfileData();
-        });
-      }
+      // Inisialisasi awal saat halaman dimuat (langsung, tanpa spinner/delay buatan)
+      document.addEventListener("DOMContentLoaded", async function () {
+        await loadProfileData();
+      });
     </script>
   </body>
 </html> 
