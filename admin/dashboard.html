@@ -346,9 +346,9 @@
         }
 
         try {
-          // Ambil data Proyek, Pesan & Admin dari Supabase secara BERSAMAAN
-          // (Promise.all) supaya dashboard tidak menunggu satu per satu.
-          const [projects, messages, admins] = await Promise.all([Store.getProjects(), Store.getMessages(), Store.getAdmins()]);
+          // Ambil data Proyek, Pesan & jumlah Pengunjung dari Supabase secara
+          // BERSAMAAN (Promise.all) supaya dashboard tidak menunggu satu per satu.
+          const [projects, messages, visitCount] = await Promise.all([Store.getProjects(), Store.getMessages(), Store.getVisitCount()]);
 
           // Hitung tanggal 7 hari yang lalu
           var sevenDaysAgo = new Date();
@@ -358,11 +358,11 @@
           const statProjects = document.getElementById("statTotalProjects");
           const statMessages = document.getElementById("statTotalMessages");
           const statLatest = document.getElementById("statLatestMessages");
-          const statAdmins = document.getElementById("statTotalAdmins");
+          const statVisitor = document.getElementById("statVisitorCount");
 
           if (statProjects) statProjects.textContent = projects.length;
           if (statMessages) statMessages.textContent = messages.length;
-          if (statAdmins) statAdmins.textContent = admins.length;
+          if (statVisitor) statVisitor.textContent = visitCount;
           if (statLatest) {
             // Filter pesan berdasarkan timestamp Supabase (created_at)
             statLatest.textContent = messages.filter(function (m) {
@@ -407,7 +407,14 @@
                 .map(function (p) {
                   const title = AppUtils.escapeHtml(p.title || p.nama || "Tanpa Judul");
                   const techHtml = AppUtils.techBadgesHtml(p.technologies, "badge bg-secondary me-1 mb-1") || '<span class="custom-text-muted small">—</span>';
-                  return '<div class="d-flex justify-content-between align-items-start py-2 border-bottom">' + '<div class="me-2"><div class="fw-semibold small">' + title + '</div><div class="mt-1">' + techHtml + "</div></div></div>";
+                  return (
+                    '<div class="d-flex justify-content-between align-items-start py-2 border-bottom">' +
+                    '<div class="me-2"><div class="fw-semibold small">' +
+                    title +
+                    '</div><div class="mt-1">' +
+                    techHtml +
+                    "</div></div></div>"
+                  );
                 })
                 .join("");
             }

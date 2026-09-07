@@ -309,24 +309,33 @@ const Store = {
 
   // Dipanggil otomatis (lihat IIFE di bawah) setiap ada kunjungan baru ke
   // halaman publik. Disimpan ke tabel "site_visits" (satu baris per kunjungan).
+  // Return true/false supaya pemanggilnya tahu apakah insert-nya benar berhasil.
   async logVisit() {
     try {
       const { error } = await _supabase.from("site_visits").insert([{}]);
       if (error) throw error;
+      return true;
     } catch (err) {
-      // Diam-diam gagal (mis. tabel belum dibuat) — tidak boleh mengganggu halaman publik
-      console.warn("Gagal mencatat kunjungan:", err.message || err);
+      // Diam-diam gagal (mis. tabel/RLS policy belum dibuat) — tidak boleh
+      // mengganggu halaman publik. Pesan errornya tetap dicetak ke console
+      // supaya gampang di-debug (buka DevTools > Console di halaman publik).
+      console.warn("Gagal mencatat kunjungan (cek tabel 'site_visits' & RLS policy di Supabase):", err.message || err);
+      return false;
     }
   },
 
-  // Dipakai Dashboard Admin untuk menampilkan total pengunjung
+  // Dipakai Dashboard Admin untuk menampilkan total pengunjung.
+  // CATATAN: sengaja TIDAK pakai opsi `head: true` — di beberapa kondisi
+  // browser (ad-blocker/extension/edge-cache) header Content-Range pada
+  // response HEAD bisa hilang sehingga count selalu terbaca 0 walau data
+  // sebenarnya ada. Select kolom "id" saja tetap ringan tanpa risiko itu.
   async getVisitCount() {
     try {
-      const { count, error } = await _supabase.from("site_visits").select("*", { count: "exact", head: true });
+      const { count, error } = await _supabase.from("site_visits").select("id", { count: "exact" });
       if (error) throw error;
       return count || 0;
     } catch (err) {
-      console.error("Get Visit Count Error:", err);
+      console.error("Get Visit Count Error (cek RLS policy SELECT pada tabel 'site_visits'):", err.message || err);
       return 0;
     }
   },
@@ -343,10 +352,17 @@ const Store = {
     var isAdminArea = path.indexOf("/admin") !== -1 || path.indexOf("/login") !== -1;
     if (isAdminArea) return;
 
-    if (sessionStorage.getItem("visit_logged")) return;
-    sessionStorage.setItem("visit_logged", "1");
+    // Kalau tab ini SUDAH PERNAH berhasil lapor kunjungan, jangan lapor lagi
+    if (sessionStorage.getItem("visit_logged") === "1") return;
 
-    Store.logVisit();
+    // Catatan: flag "visit_logged" HANYA di-set kalau insert-nya benar berhasil.
+    // Jadi kalau gagal (mis. tabel belum dibuat), reload halaman akan otomatis
+    // coba lagi — tidak perlu buka tab baru setelah membenahi Supabase.
+    Store.logVisit().then(function (success) {
+      if (success) {
+        sessionStorage.setItem("visit_logged", "1");
+      }
+    });
   } catch (e) {
     // Abaikan (mis. sessionStorage diblokir browser)
   }
