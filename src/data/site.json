@@ -1,0 +1,33 @@
+{
+  "brand": "MyPortfolio",
+  "nav": [
+    { "label": "Beranda", "to": "/" },
+    { "label": "Project", "to": "/project" },
+    { "label": "Tentang", "to": "/about" },
+    { "label": "Kontak", "to": "/contact" }
+  ],
+  "footerNote": "© 2026 MyPortfolio. Semua Hak Dilindungi.",
+  "hero": {
+    "eyebrow": "Portofolio Digital",
+    "primaryCta": { "label": "Lihat Project", "to": "/project" },
+    "secondaryCta": { "label": "Hubungi Saya", "to": "/contact" }
+  },
+  "highlights": [
+    { "value": "6", "label": "Project" },
+    { "value": "9", "label": "Keahlian" },
+    { "value": "100%", "label": "Statis & Cepat" }
+  ],
+  "about": {
+    "eyebrow": "Tentang Saya",
+    "title": "Sedikit tentang saya",
+    "skillsTitle": "Keahlian Utama"
+  },
+  "contact": {
+    "eyebrow": "Form kontak",
+    "title": "Kirim pesan",
+    "subtitle": "Isi kolom di bawah ini dan saya akan membalas lewat email.",
+    "scriptUrl": "https://script.google.com/macros/s/AKfycbzWL4Q0_Z2kmrKIE9ClEBKB27CG4OUu2kdf9Wut4Sjx5AIMwFK9rTKSe_CAjEo0OiBwsw/exec",
+    "successMessage": "Pesan berhasil dikirim. Terima kasih, saya akan segera membalas.",
+    "errorMessage": "Pesan gagal dikirim. Silakan coba lagi atau hubungi saya lewat email."
+  }
+}

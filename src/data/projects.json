@@ -1,0 +1,117 @@
+[
+  {
+    "slug": "kadoinklik",
+    "title": "KadoinKlik",
+    "category": "Web App",
+    "description": "Aplikasi kartu ucapan digital lengkap dengan photobooth untuk membuat momen ulang tahun lebih personal.",
+    "longDescription": [
+      "KadoinKlik menyajikan pengalaman kartu ucapan digital yang bisa dibagikan langsung kepada orang terdekat. Pengguna dapat memilih dan menyesuaikan ucapan sesuai momen yang ingin dirayakan.",
+      "Fitur photobooth melengkapi pengalaman ini: pengguna bisa mengambil foto, lalu menggabungkannya dengan kartu ucapan sehingga hasilnya terasa lebih personal dan mudah dibagikan."
+    ],
+    "technologies": ["Vue.js", "JavaScript", "CSS", "p5.js"],
+    "tags": ["Kartu Ucapan", "Photobooth", "Ulang Tahun"],
+    "demoUrl": "https://kadoinklik.itforfun.my.id",
+    "githubUrl": "",
+    "embedUrl": "https://kadoinklik.itforfun.my.id",
+    "image": "",
+    "featured": true,
+    "date": "2026-11-28",
+    "role": "Frontend Developer"
+  },
+  {
+    "slug": "absensi-irma",
+    "title": "Website Absensi Irma",
+    "category": "Web App",
+    "description": "Sistem absensi ekstrakurikuler Irma SMKN 4 Tasikmalaya untuk mencatat kehadiran anggota dengan lebih cepat.",
+    "longDescription": [
+      "Website absensi ekstrakurikuler Irma SMKN 4 Tasikmalaya dibuat untuk memudahkan pengelolaan kehadiran anggota. Proses pencatatan yang sebelumnya manual kini bisa dilakukan langsung lewat browser.",
+      "Tampilannya sengaja dibuat ringkas agar bisa dipakai dengan nyaman di komputer maupun ponsel, sehingga pengurus ekstrakurikuler dapat mengisi absensi kapan saja dan di mana saja."
+    ],
+    "technologies": ["JavaScript", "HTML", "CSS", "Supabase"],
+    "tags": ["Absensi", "Sekolah", "Responsive"],
+    "demoUrl": "https://absensi-irma-smkn4.netlify.app",
+    "githubUrl": "https://github.com/faizinurzaki12/absensi-irma",
+    "embedUrl": "https://absensi-irma-smkn4.netlify.app",
+    "image": "",
+    "featured": true,
+    "date": "2026-09-12",
+    "role": "Fullstack Developer"
+  },
+  {
+    "slug": "catatan-keuangan",
+    "title": "Catatan Keuangan",
+    "category": "Web App",
+    "description": "Aplikasi catatan keuangan pribadi untuk mencatat pemasukan dan pengeluaran sehari-hari.",
+    "longDescription": [
+      "Catatan Keuangan membantu mencatat arus uang harian tanpa perlu spreadsheet yang rumit. Pengguna dapat menambahkan transaksi, memilih kategori, dan melihat ringkasan saldo dalam satu layar.",
+      "Antarmuka dibuat sederhana dan responsif agar data keuangan mudah dibaca di layar besar maupun ponsel. Fokus utamanya adalah membuat pencatatan menjadi kebiasaan yang tidak merepotkan."
+    ],
+    "technologies": ["Vue.js", "Bootstrap", "JavaScript", "CSS"],
+    "tags": ["Finansial", "Catatan", "Responsive"],
+    "demoUrl": "https://mycatatangua.knbtest.web.id",
+    "githubUrl": "",
+    "embedUrl": "https://mycatatangua.knbtest.web.id",
+    "image": "",
+    "featured": true,
+    "date": "2026-08-20",
+    "role": "Frontend Developer"
+  },
+  {
+    "slug": "buku-tamu",
+    "title": "Buku Tamu Digital",
+    "category": "Web App",
+    "description": "Buku tamu digital dengan pendaftaran kunjungan, pemindaian KTP, dan foto selfie.",
+    "longDescription": [
+      "Buku Tamu Digital menggantikan buku tamu kertas dengan alur pendaftaran berbasis web. Tamu dapat mengisi data diri, memindai KTP, dan mengambil foto selfie sebagai bagian dari proses check-in.",
+      "Data kunjungan tersimpan rapi sehingga memudahkan pencarian dan rekapitulasi. Tampilan dibuat jelas untuk memandu tamu yang menggunakan perangkat sendiri maupun kamera bersama."
+    ],
+    "technologies": ["JavaScript", "HTML", "CSS", "Bootstrap"],
+    "tags": ["Buku Tamu", "OCR", "Kunjungan"],
+    "demoUrl": "https://eguestbook.itforfun.my.id",
+    "githubUrl": "",
+    "embedUrl": "https://eguestbook.itforfun.my.id",
+    "image": "",
+    "featured": true,
+    "date": "2026-07-05",
+    "role": "Frontend Developer"
+  },
+  {
+    "slug": "museum-smkn-4-tasikmalaya",
+    "title": "Museum SMKN 4 Tasikmalaya",
+    "category": "Website",
+    "description": "Website profil museum karya SMKN 4 Tasikmalaya untuk menampilkan koleksi dan informasi kunjungan.",
+    "longDescription": [
+      "Website Museum SMKN 4 Tasikmalaya menjadi etalase digital untuk karya dan koleksi yang dimiliki sekolah. Pengunjung dapat menjelajahi informasi karya melalui halaman yang tertata rapi.",
+      "Konten disusun agar mudah diperbarui dan tetap nyaman dibaca di berbagai ukuran layar, baik untuk calon pengunjung maupun warga sekolah sendiri."
+    ],
+    "technologies": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    "tags": ["Museum", "Sekolah", "Karya"],
+    "demoUrl": "https://museumkaryasmkn4.web.id",
+    "githubUrl": "",
+    "embedUrl": "",
+    "image": "",
+    "featured": false,
+    "date": "2026-06-18",
+    "role": "Frontend Developer"
+  },
+  {
+    "slug": "mts-darussalam",
+    "title": "Website Sekolah MTs Darussalam",
+    "category": "Website",
+    "description": "Website resmi MTs Darussalam yang dibangun bersama tim TEFA untuk menampilkan profil sekolah dan informasi warga sekolah.",
+    "longDescription": [
+      "Website Sekolah MTs Darussalam menampilkan profil lembaga, kegiatan, serta informasi yang dibutuhkan siswa dan orang tua. Seluruh halaman dirancang agar mudah diakses dan dipahami.",
+      "Project ini dikerjakan secara tim bersama tim TEFA. Pembagian tugas mencakup penyusunan konten, tampilan antarmuka, dan penyesuaian agar website dapat digunakan secara mandiri oleh sekolah."
+    ],
+    "technologies": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    "tags": ["Sekolah", "Tim TEFA", "Profil"],
+    "demoUrl": "https://mts-darussalam.netlify.app/",
+    "githubUrl": "",
+    "embedUrl": "https://mts-darussalam.netlify.app/",
+    "image": "",
+    "featured": false,
+    "date": "2026-05-02",
+    "role": "Frontend Developer (Tim TEFA)",
+    "team": "tim TEFA"
+  }
+]

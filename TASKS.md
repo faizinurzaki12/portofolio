@@ -1,0 +1,95 @@
+## portofolio
+
+- Fahami project saya termasuk desain saya termasuk layout dan juga komponen
+- di project saya memakai teknologi html, css, javascript
+- fahami project saya semuanya
+- terus simpan di file project.md / buatkan file project.md
+- Rules jangan git push tanpa konfirmasi dan juga commit dan add juga.
+
+## Plan 1
+
+- saya ingin ubah dari javascript vanila ini diubah ke vue dengan bun runtime javascript
+- hapus halaman adminnya dan jadikan website ini statis
+- lalu dari sisi desain saya tidak tau kamu tulis di Agent.md dan juga kasih opsi kepada saya yaitu soal tentang style nya
+- saya juga ingin website nya interaktif
+
+## Update 1
+
+- buatkan saya halaman nya menggunakan paralax dan setiap mau menyentuh scroll kebawah card nya itu memakai animasi kayak otomatis muncul
+- dan saya hosting tidak menggunakan vercel tetapi memakai netlify
+- hapus bagian footer kalimat dibuat dengan bun
+- dan untuk warna putihnya tidak terlalu mencolok warna putih,
+- di page contact hapus nomor wa nya atau kolom whatsApp dan card tersedia untuk kolaborasinya
+- untuk di halaman tentang jangan chat via whatsApp tapi contact email saja
+- test sampai lulus
+- Rules jangan git push tanpa konfirmasi dan juga commit dan add juga.
+
+## Update 2
+
+- di folder data di bagian profile.json yaitu untuk menampilkannya cukup dengan iframe ataupun link project nya
+- dan untuk footer itu simpan di tengah text center
+- hapus card tersedia untuk kolaborasi 2 2 nya di halaman contact
+
+## Update 3
+
+- isi data project tersebut dengan:
+  - project absensi irma link https://absensi-irma-smkn4.netlify.app
+  - project catatan keuangan link https:mycatatangua.knbtest.web.id
+  - project buku tamu link https://eguestbook.itforfun.my.id
+  - project muuseum smkn 4 tasikmalaya link https://museumkaryasmkn4.web.id
+  - project website sekolah MTs Darussalam link https://mts-darussalam.netlify.app/
+
+- untuk project website sekolah mts itu dia saya kerja team dan dari team TEFA juga
+- dirapihkan untuk kalimatnya
+- dan sesuaikan
+- test sampai lulus
+
+## Update 4
+
+- untuk foto profile saya di halaman beranda dan juga di halaman tentang tambahkan animasi seperti di website bun.dev
+- untuk tema warna light/putih pakai bawaan warna ini atau ganti dengan kode warna ini #E5E4E2
+- untuk tema warna dark/hitam sebaiknya warna hitam pada umumnya
+- lalu ganti atau hapus img di project karna harus pakai link saja dari web tersebut
+- untuk di halaman contact sediakan form contact saya dengan menggunakan Appscript dan juga dengan kolom:
+  - Nama
+  - Email
+  - Alamat
+  - Deskripsi
+  - Keperluan ( opsional )
+- lalu tombol kirim, setelah user kirim tombol nya tombol tersebut disabled lalu kasih animasi send... dan juga jika berhasil kasih feedback
+- tombol kirim nya animasi Loading to success
+- dan ketika form tidak memenuhi maka tombol kirim belum bisa ketika sudah terisi semua kolom baru bisa di isi, dan ketika di kolom tersebut tidak sesuai format maka muncul animasi Error shake
+- dan sekalian buatkan saya kode Appscript nya
+- test sampai lulus
+
+## Update 5
+
+- hapus animasi untuk di beranda dan di halaman tentang hapus animasi tersebut ganti animasi tersebut untuk mengklik foto tersebut agar bisa di perbesar begitu
+- dan untuk card project semua itu yang nampilnya bukan link text biasa tapi memakai iframe gitu untuk semua project card nya jadi secara realtime
+- nah untuk di halaman contact memakai iconnya icon yang asli dari masing masing itu tersebut untuk iconnya.
+- test sampai lulus
+
+## Update 6
+
+- untuk tema bawaannya itu dia dark dulu aja
+- lalu di bagian halaman tentang itu bagian card tombol hubungi via email itu redirect langsung ke gmail dan langsung menulis pesan untuk tujuan kolaborasi
+- dan di bagian mobile foto tersebut di atas bukan setelah kalimat baru foto tapi fotonya dulu baru kalimat deskripsi
+- di halaman contact ketika user sudah mengirimkan form dia yang di kolom inputan muncul animasi error shake nya ketika belum di kirim saja dan ada yang terlewat ketika user sudah mengirim form kirim dia tidak langsung animasi error shake sudah saja biasa
+- saya ingin ketika sudah di kirim datanya itu dia otomatis dibuatkan tabelnya di spreedsheets tersebut dan tidak membuat sheet baru udah saja di sheet 1
+- sudah saya gunakan app script nya
+- dan saya ingin bagaimana caranya ketika ada yang udah ngirim ke portofolio saya itu masuk ke spreedsheet saya ada notif hp ke saya gitu bagaimana?
+- tambahan project:
+  - project kadoinklik.itforfun.my.id
+- tambahan untuk project ini disini project nya ada kartu ucapan lalu juga dengan photobooth
+- test sampai lulus
+
+## Revisi 1
+
+- untuk foto di tampilan mobile dia harus di tengah pas posisinya, ini tidak ditengah pas posisinya
+- untuk di halaman project hapus card pencarian nya
+- check apakah sudah sesuai dengan revisi dan rapihkan
+- test sampai lulus
+
+## Commit 
+- tolong git commit dan git add dengan menggunakan akun git saya 
+- untuk push dilakukan oleh saya sendiri 
