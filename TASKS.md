@@ -101,3 +101,8 @@
 - lalu buatkan file readme nya hanya untuk portofolio dengan spesfik teknologi dan jangan di bahas dapur teknologi cukup kasih tau pake teknologi ini
 - test sampai lulus
 - jika sudah lulus commit langsung
+
+## Revisi 3
+
+- untuk nama saya yaitu zaki nur faizi yang faizinya dia kan di br ya nah kalau bisa di satukan jadi tidak di br lagi sudah di panjangkan saja jadi zaki nur faizi bukan zaki nur enter faizi tidak , update di dekstop dan mobile
+- jika sudah sesuai revisi commit langsung tanpa push

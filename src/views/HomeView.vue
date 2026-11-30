@@ -92,7 +92,7 @@ const featured = getFeaturedProjects(3)
   gap: var(--space-8);
 }
 
-.accent { color: var(--accent); }
+.accent { color: var(--accent); white-space: nowrap; display: inline-block; }
 
 .hero-role {
   margin-top: var(--space-2);

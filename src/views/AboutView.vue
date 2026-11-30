@@ -99,7 +99,7 @@ const gmailComposeUrl = computed(() => {
   margin: 0 auto var(--space-5);
 }
 
-.profile-card h2 { font-size: 1.4rem; margin-top: var(--space-2); }
+.profile-card h2 { font-size: 1.4rem; margin-top: var(--space-2); white-space: nowrap; }
 .profile-card > p { margin-block: var(--space-1) var(--space-3); }
 
 .availability {
