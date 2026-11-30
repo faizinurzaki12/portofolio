@@ -90,6 +90,14 @@
 - check apakah sudah sesuai dengan revisi dan rapihkan
 - test sampai lulus
 
-## Commit 
-- tolong git commit dan git add dengan menggunakan akun git saya 
-- untuk push dilakukan oleh saya sendiri 
+## Commit
+
+- tolong git commit dan git add dengan menggunakan akun git saya
+- untuk push dilakukan oleh saya sendiri
+
+## revisi 2
+
+- untuk folder appscript dia tidak boleh di commit dan hapus lagi di githubnya
+- lalu buatkan file readme nya hanya untuk portofolio dengan spesfik teknologi dan jangan di bahas dapur teknologi cukup kasih tau pake teknologi ini
+- test sampai lulus
+- jika sudah lulus commit langsung
