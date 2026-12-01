@@ -1,6 +1,6 @@
 {
   "name": "Zaki Nur Faizi",
-  "title": "Web Developer",
+  "title": "Junior Web Developer",
   "tagline": "Membangun pengalaman web yang sederhana, cepat, dan bermakna.",
   "bio": [
     "Saya adalah web developer yang fokus pada antarmuka bersih, performa baik, dan detail kecil yang membuat pengguna nyaman.",
@@ -10,7 +10,7 @@
   "email": "zakinurfaizi958@gmail.com",
   "location": "Indonesia",
   "availability": "Tersedia untuk kolaborasi",
-  "skills": ["HTML", "CSS", "JavaScript", "Vue.js", "Bun", "UI/UX", "Git", "PHP", "Laravel"],
+  "skills": ["HTML", "CSS", "JavaScript", "Vue.js", "Bun", "UI/UX", "Python", "PHP", "Laravel"],
   "github": "https://github.com/faizinurzaki12",
   "instagram": "https://instagram.com/zackynurfazz",
   "avatar": "/images/zaki.jpg"

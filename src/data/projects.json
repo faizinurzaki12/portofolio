@@ -15,8 +15,8 @@
     "embedUrl": "https://kadoinklik.itforfun.my.id",
     "image": "",
     "featured": true,
-    "date": "2026-11-28",
-    "role": "Frontend Developer"
+    "date": "2026-11-14",
+    "role": "Fullstack Developer"
   },
   {
     "slug": "absensi-irma",
@@ -34,7 +34,7 @@
     "embedUrl": "https://absensi-irma-smkn4.netlify.app",
     "image": "",
     "featured": true,
-    "date": "2026-09-12",
+    "date": "2026-08-06",
     "role": "Fullstack Developer"
   },
   {
@@ -53,8 +53,8 @@
     "embedUrl": "https://mycatatangua.knbtest.web.id",
     "image": "",
     "featured": true,
-    "date": "2026-08-20",
-    "role": "Frontend Developer"
+    "date": "2026-06-06",
+    "role": "Fullstack Developer"
   },
   {
     "slug": "buku-tamu",
@@ -72,8 +72,8 @@
     "embedUrl": "https://eguestbook.itforfun.my.id",
     "image": "",
     "featured": true,
-    "date": "2026-07-05",
-    "role": "Frontend Developer"
+    "date": "2026-10-29",
+    "role": "Fullstack Developer"
   },
   {
     "slug": "museum-smkn-4-tasikmalaya",
@@ -91,8 +91,9 @@
     "embedUrl": "",
     "image": "",
     "featured": false,
-    "date": "2026-06-18",
-    "role": "Frontend Developer"
+    "date": "2026-06-28",
+    "role": "Frontend Dev & Backend Dev",
+    "team": "Tim Developer SMKN 4 Tasikmalaya"
   },
   {
     "slug": "mts-darussalam",
@@ -110,8 +111,8 @@
     "embedUrl": "https://mts-darussalam.netlify.app/",
     "image": "",
     "featured": false,
-    "date": "2026-05-02",
+    "date": "2026-05-26",
     "role": "Frontend Developer (Tim TEFA)",
-    "team": "tim TEFA"
+    "team": "Tim Developer SMKN 4 Tasikmalaya"
   }
 ]

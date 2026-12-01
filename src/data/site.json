@@ -27,7 +27,7 @@
     "title": "Kirim pesan",
     "subtitle": "Isi kolom di bawah ini dan saya akan membalas lewat email.",
     "scriptUrl": "https://script.google.com/macros/s/AKfycbzWL4Q0_Z2kmrKIE9ClEBKB27CG4OUu2kdf9Wut4Sjx5AIMwFK9rTKSe_CAjEo0OiBwsw/exec",
-    "successMessage": "Pesan berhasil dikirim. Terima kasih, saya akan segera membalas.",
+    "successMessage": "Pesan berhasil dikirim. Terima kasih, saya akan segera Membalas..",
     "errorMessage": "Pesan gagal dikirim. Silakan coba lagi atau hubungi saya lewat email."
   }
 }
