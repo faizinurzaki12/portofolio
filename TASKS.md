@@ -106,3 +106,12 @@
 
 - untuk nama saya yaitu zaki nur faizi yang faizinya dia kan di br ya nah kalau bisa di satukan jadi tidak di br lagi sudah di panjangkan saja jadi zaki nur faizi bukan zaki nur enter faizi tidak , update di dekstop dan mobile
 - jika sudah sesuai revisi commit langsung tanpa push
+
+## Update 7
+
+- untuk proyek unggulan yaitu website:
+  - museum karya yaa udah aktif sekarang domainnya
+  - egustbook
+  - absensi irma
+- nah itu proyek unggulannya
+- dan perbaiki card proyek detail yang museum karya sekarang udah online domainnya.

@@ -190,7 +190,7 @@ Array **6 project nyata**, diurutkan otomatis oleh `date` DESC:
 | Website Absensi Irma | `absensi-irma` | `https://absensi-irma-smkn4.netlify.app` | ya | Repo GitHub tersedia |
 | Catatan Keuangan | `catatan-keuangan` | `https://mycatatangua.knbtest.web.id` | ya | URL dinormalisasi dari tulisan `https:...` di TASKS |
 | Buku Tamu Digital | `buku-tamu` | `https://eguestbook.itforfun.my.id` | ya | Pendaftaran + KTP + selfie |
-| Museum SMKN 4 Tasikmalaya | `museum-smkn-4-tasikmalaya` | `https://museumkaryasmkn4.web.id` | kosong | Domain belum resolvable saat pengujian → fallback tautan |
+| Museum SMKN 4 Tasikmalaya | `museum-smkn-4-tasikmalaya` | `https://museumkaryasmkn4.web.id` | `https://museumkaryasmkn4.web.id` | Domain kini aktif → kartu menampilkan iframe pratinjau langsung |
 | Website Sekolah MTs Darussalam | `mts-darussalam` | `https://mts-darussalam.netlify.app/` | ya | Field `team: "tim TEFA"` |
 
 Field: `slug`, `title`, `category`, `description`, `longDescription[]`, `technologies[]`, `tags[]`, `demoUrl`, `githubUrl`, **`embedUrl`**, `image` (**kosong untuk semua project sejak Update 4**), `featured`, `date`, `role`, dan opsional **`team`**.
@@ -342,7 +342,7 @@ Web App URL Apps Script **sudah terisi** di `src/data/site.json` → `contact.sc
 ## 10. Catatan & Langkah Lanjutan
 
 1. **Data project sudah nyata**: 6 project beserta link produksi (Update 3 + KadoinKlik di Update 6). Gambar project sudah dihapus; sejak Update 5 kartu menampilkan iframe pratinjau langsung (bukan link teks). Identitas di `profile.json` masih bisa disempurnakan pemilik; highlight di `site.json` sudah angka `6`.
-2. **Domain Museum**: `https://museumkaryasmkn4.web.id` belum bisa di-resolve dari lingkungan ini saat pengujian; tautan tetap disimpan, halaman detail memakai fallback link, sedangkan kartu tetap memuat iframe memakai `demoUrl`. Periksa kembali setelah domain aktif.
+2. **Domain Museum**: `https://museumkaryasmkn4.web.id` kini bisa di-resolve dari lingkungan ini; domain aktif sejak Update 7. Tautan tetap disimpan, kartu menampilkan iframe pratinjau langsung (embedUrl), halaman detail juga menampilkan iframe langsung via `https://museumkaryasmkn4.web.id`.
 3. **Link eksternal lain**: Instagram/GitHub dan email memakai nilai yang sudah diisi; WhatsApp tidak tersedia sesuai permintaan. Ikon kontak kini memakai SVG merek asli (Update 5).
 4. **Tidak ada admin/CRUD**: perubahan konten dilakukan dengan mengedit JSON lalu build ulang — sesuai permintaan website statis.
 5. **Form kontak & Apps Script (Update 4 + 6)**: Web App URL sudah terpasang di `site.json` → `contact.scriptUrl`. Pastikan Spreadsheet yang dipakai Web App memiliki `Sheet1` sebagai tab pertama: semua pesan ditulis ke sana sebagai satu baris baru, tanpa sheet baru. Jika mengubah `Code.gs`, deploy versi baru. Untuk notifikasi HP, isi Script properties `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (direkomendasikan) atau `NOTIFY_EMAIL`; panduan lengkap ada di `apps-script/README.md`. WhatsApp tetap tidak tersedia.
