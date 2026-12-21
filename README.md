@@ -1,4 +1,4 @@
-# MyPortfolio — Zaki Nur Faizi
+# MyPortfolio - Zaki Nur Faizi
 
 Website portofolio digital yang menampilkan project, keahlian, dan cara menghubungi saya. Dibangun sebagai **website statis** (tanpa panel admin/backend milik sendiri) agar cepat, ringan, dan mudah di-deploy.
 

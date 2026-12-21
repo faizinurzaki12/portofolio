@@ -1,6 +1,6 @@
-# Project Documentation — MyPortfolio (Vue + Bun)
+# Project Documentation - MyPortfolio (Vue + Bun)
 
-Dokumen ini menjelaskan kondisi project **setelah Plan 1, Update 1–6, dan Revisi 1 dieksekusi**: migrasi dari HTML/CSS/JavaScript vanilla + Supabase menjadi website **statis** berbasis **Vue 3 + Vite + Bun**, tanpa panel admin dan tanpa backend milik sendiri. Update 1 menambahkan parallax, reveal card saat scroll, warna putih yang lebih lembut, hosting Netlify saja, serta penyesuaian kontak. Update 2 menambahkan preview iframe/link project, footer terpusat, dan menyederhanakan halaman kontak. Update 3 mengisi data dengan 5 project nyata, merapikan kalimat, dan menandai project MTs Darussalam sebagai pekerjaan tim TEFA. Update 4 menambahkan animasi foto profil ala bun.dev, palet `#E5E4E2` / hitam, kartu project tanpa gambar (link saja), dan form kontak berbasis Google Apps Script. Update 5 menghapus animasi foto, menggantinya dengan klik foto untuk memperbesar, mengubah semua kartu project menjadi pratinjau iframe langsung, serta memakai ikon merek asli di halaman kontak. Update 6 menjadikan **dark sebagai tema default**, mengubah tombol email di Tentang menjadi **composer Gmail dengan draf kolaborasi**, memindahkan foto ke atas deskripsi di mobile, menghilangkan Error shake setelah form sukses, memastikan data masuk ke **Sheet1 tanpa sheet baru** disertai panduan **notifikasi HP** (Telegram/email), serta menambah project **KadoinKlik** (kartu ucapan + photobooth). Revisi 1 memusatkan foto hero di mobile dan **menghapus kartu pencarian/filter** dari halaman project beserta kode yang tidak terpakai.
+Dokumen ini menjelaskan kondisi project **setelah Plan 1, Update 1-6, dan Revisi 1 dieksekusi**: migrasi dari HTML/CSS/JavaScript vanilla + Supabase menjadi website **statis** berbasis **Vue 3 + Vite + Bun**, tanpa panel admin dan tanpa backend milik sendiri. Update 1 menambahkan parallax, reveal card saat scroll, warna putih yang lebih lembut, hosting Netlify saja, serta penyesuaian kontak. Update 2 menambahkan preview iframe/link project, footer terpusat, dan menyederhanakan halaman kontak. Update 3 mengisi data dengan 5 project nyata, merapikan kalimat, dan menandai project MTs Darussalam sebagai pekerjaan tim TEFA. Update 4 menambahkan animasi foto profil ala bun.dev, palet `#E5E4E2` / hitam, kartu project tanpa gambar (link saja), dan form kontak berbasis Google Apps Script. Update 5 menghapus animasi foto, menggantinya dengan klik foto untuk memperbesar, mengubah semua kartu project menjadi pratinjau iframe langsung, serta memakai ikon merek asli di halaman kontak. Update 6 menjadikan **dark sebagai tema default**, mengubah tombol email di Tentang menjadi **composer Gmail dengan draf kolaborasi**, memindahkan foto ke atas deskripsi di mobile, menghilangkan Error shake setelah form sukses, memastikan data masuk ke **Sheet1 tanpa sheet baru** disertai panduan **notifikasi HP** (Telegram/email), serta menambah project **KadoinKlik** (kartu ucapan + photobooth). Revisi 1 memusatkan foto hero di mobile dan **menghapus kartu pencarian/filter** dari halaman project beserta kode yang tidak terpakai.
 
 > Tidak ada `git add`, `git commit`, atau `git push` yang dijalankan. Semua perubahan masih ada di working directory untuk Anda tinjau.
 
@@ -19,10 +19,10 @@ Dokumen ini menjelaskan kondisi project **setelah Plan 1, Update 1–6, dan Revi
 | Interaksi | Dark mode, pagination, skeleton | Dark mode, **parallax**, **reveal card saat scroll** (stagger), progress bar, back-to-top, copy email, toast, drawer mobile (filter/search/sort/pagination dihapus di Revisi 1) |
 | Kontak | Form kirim ke Supabase | Kartu email/GitHub/Instagram + copy email (WhatsApp & kartu kolaborasi dihapus) **dan form baru via Google Apps Script** → Google Sheet |
 | Detail project | Teks panjang + gambar cover | **Iframe** jika `embedUrl` ada, jika tidak tautan demo; deskripsi ringkas tetap di header; catatan tim jika ada field `team` |
-| Data project | 6 contoh placeholder | **6 project nyata** beserta link produksi (Update 6 tambah KadoinKlik); gambar project dihapus, kartu memakai **iframe pratinjau langsung** |
+- Update 8: data project menjadi **5 project** (KadoinKlik dihapus). Unggulan 3: **Museum SMKN 4 Tasikmalaya**, **Buku Tamu Digital (eGuestBook)**, **Catatan Keuangan**. Lainnya: Absensi Irma, Website Sekolah MTs Darussalam. Diurutkan berdasarkan `date` DESC; website MTs Darussalam tercatat sebagai pekerjaan tim bersama **tim TEFA**.
 | Foto profil | Statis | Animasi starburst (Update 4) **dihapus di Update 5** → foto bisa **diklik untuk diperbesar** (modal; beranda & tentang) |
 | Ikon kontak | Teks `@` / `GH` / `IG` | **Ikon merek SVG asli**: Gmail, GitHub, Instagram |
-| Tema | Off-white `#f7f8fa` / navy `#111827` | Light **`#E5E4E2`**, dark **`#000000`** — **dark default sejak Update 6** |
+| Tema | Off-white `#f7f8fa` / navy `#111827` | Light **`#E5E4E2`**, dark **`#000000`** - **dark default sejak Update 6** |
 | Email di Tentang | `mailto:` | **Composer Gmail** tab baru dengan subjek/body kolaborasi (Update 6) |
 | Form setelah sukses | Error shake masih bisa muncul pada kolom kosong | Kolom kosong dan **tanpa shake/error** (Update 6) |
 | Penyimpanan kontak | Supabase / sheet baru | Satu baris di **Sheet1**, tidak pernah membuat sheet baru + notifikasi HP opsional (Update 6) |
@@ -84,7 +84,7 @@ portofolio/
     │   └── utilities.css     helper layout, clamp, skip-link, section heading
     ├── data/
     │   ├── profile.json      identitas, bio, skills, kontak
-    │   ├── projects.json     6 project statis (data nyata + link produksi; KadoinKlik ditambah Update 6)
+    │   ├── projects.json     5 project statis (data nyata; Update 8: KadoinKlik dihapus, 3 unggulan disetel)
     │   └── site.json         brand, nav, CTA, highlight, teks section, konfigurasi form kontak
     ├── composables/
     │   ├── useProfile.js     profile + site (tanpa WhatsApp)
@@ -129,10 +129,10 @@ File lama yang dihapus dari working directory: `admin/`, `assets/`, `login.html`
 Terang (Update 4: sesuai kode warna yang diminta):
 `--bg #E5E4E2`, `--surface #f2f1ef`, `--surface-strong #faf9f7`, `--header-bg rgba(229,228,226,.88)`, `--primary #2c3e50`, `--accent #2563eb`, `--accent-contrast #f8fafc`, `--text #212529`, `--muted #6b7280`, `--border #d6d5d2`.
 
-Gelap (`[data-theme="dark"]`) — hitam umum, **default sejak Update 6**:
+Gelap (`[data-theme="dark"]`) - hitam umum, **default sejak Update 6**:
 `--bg #000000`, `--surface #0d0d0d`, `--surface-strong #151515`, `--primary #0a0a0a`, `--accent #60a5fa`, `--accent-contrast #050505`, `--text #ffffff`, `--muted #a3a3a3`, `--border #2b2b2b`.
 
-Token lain: spacing `4–96px`, radius `8/12/20/999px`, shadow halus, transisi `150–220ms`, container `1140px`, container sempit `880px`, header `72px`.
+Token lain: spacing `4-96px`, radius `8/12/20/999px`, shadow halus, transisi `150-220ms`, container `1140px`, container sempit `880px`, header `72px`.
 
 ### 4.3 Pola Layout
 
@@ -186,7 +186,6 @@ Array **6 project nyata**, diurutkan otomatis oleh `date` DESC:
 
 | Project | Slug | `demoUrl` | `embedUrl` | Catatan |
 |---|---|---|---|---|
-| KadoinKlik (Update 6) | `kadoinklik` | `https://kadoinklik.itforfun.my.id` | ya | Kartu ucapan digital + fitur photobooth; `featured: true`, tanggal 2026-11-28 |
 | Website Absensi Irma | `absensi-irma` | `https://absensi-irma-smkn4.netlify.app` | ya | Repo GitHub tersedia |
 | Catatan Keuangan | `catatan-keuangan` | `https://mycatatangua.knbtest.web.id` | ya | URL dinormalisasi dari tulisan `https:...` di TASKS |
 | Buku Tamu Digital | `buku-tamu` | `https://eguestbook.itforfun.my.id` | ya | Pendaftaran + KTP + selfie |
@@ -200,7 +199,7 @@ Field: `slug`, `title`, `category`, `description`, `longDescription[]`, `technol
 ### `site.json`
 `brand`, `nav[]`, `footerNote`, `hero` (eyebrow + 2 CTA), `highlights[]`, `about` (eyebrow, title, skillsTitle), dan `contact` (eyebrow, title, subtitle, `scriptUrl`, pesan sukses/gagal). `scriptUrl` bisa ditimpa lewat env `VITE_CONTACT_SCRIPT_URL` saat build.
 
-> **Catatan**: data `projects.json` sudah memakai 6 project nyata (5 dari Update 3 + KadoinKlik dari Update 6). Identitas/kontak di `profile.json` dan sebagian nilai di `site.json` masih dapat disesuaikan pemilik, tetapi tidak ada nilai placeholder lagi pada data project (tidak ada `example.com` / `github.com/username`). Highlight di `site.json` sudah diperbarui menjadi `6` project.
+> **Catatan**: data `projects.json` memakai 5 project nyata (Update 8: KadoinKlik dihapus; unggulan: Museum Karya, eGuestBook, Catatan Keuangan). Identitas/kontak di `profile.json` dan sebagian nilai di `site.json` masih dapat disesuaikan pemilik. Tidak ada nilai placeholder pada data project. Highlight di `site.json` sudah diperbarui menjadi `5` project.
 
 `useProjects.js` mengurutkan project berdasarkan `date` DESC saat modul dimuat, menyediakan `allProjects`, `getFeaturedProjects`, `getProjectBySlug`, `getAdjacentProjects`, dan `formatDate` (`id-ID`). Helper `getCategories` dan `filterProjects` **dihapus di Revisi 1** karena halaman project tidak lagi memakai pencarian/filter/sort.
 
@@ -225,17 +224,17 @@ Field: `slug`, `title`, `category`, `description`, `longDescription[]`, `technol
 | `ProfilePhoto` | Foto profil yang diklik untuk diperbesar; modal dengan tutup/backdrop/Esc, kunci fokus & scroll (beranda & tentang) |
 | `BrandIcon` | Ikon SVG merek asli Gmail/GitHub/Instagram (menggantikan `@`/`GH`/`IG`) |
 | `ContactForm` | Form kontak dengan validasi, *shake* **hanya sebelum kirim** (Update 6), state loading/success/error, dan pengiriman JSONP ke Apps Script |
-| (dihapus) `FilterBar` | Search input, select sort, chip kategori, jumlah hasil — **dihapus di Revisi 1** |
+| (dihapus) `FilterBar` | Search input, select sort, chip kategori, jumlah hasil - **dihapus di Revisi 1** |
 | `ContactLinks` | Kartu Email (copy), GitHub, Instagram; toast. Kartu status kolaborasi dihapus |
 
 ### View
 
-- **HomeView** — hero (nama, role, tagline, CTA, status availability), `ProfilePhoto`, 3 highlight, 3 project unggulan (kartu iframe), CTA kontak.
-- **ProjectsView** — judul + grid (semua 6 project, Revisi 1 tanpa filter/pencarian/sort/pagination/empty state).
-- **ProjectDetailView** — judul, meta, badge, catatan tim (`team`), preview iframe (atau panel tautan demo), tautan GitHub, navigasi project sebelumnya/berikutnya; fallback `NotFoundView` jika slug tidak ada. `longDescription` dan `role` tidak dirender lagi.
-- **AboutView** — kartu profil (`ProfilePhoto`, fakta), tombol **Hubungi via Email** (WA dihapus) → **composer Gmail dengan draf kolaborasi** di tab baru (Update 6), bio, skills, CTA kontak.
-- **ContactView** — kartu Email/GitHub/Instagram **+ `ContactForm`**. Kartu status kolaborasi dan catatan tambahan tetap dihapus.
-- **NotFoundView** — kode 404 besar + tombol beranda/project.
+- **HomeView** - hero (nama, role, tagline, CTA, status availability), `ProfilePhoto`, 3 highlight, 3 project unggulan (kartu iframe: Museum Karya, eGuestBook, Catatan Keuangan), CTA kontak.
+- **ProjectsView** - judul + grid (semua 5 project, Revisi 1 tanpa filter/pencarian/sort/pagination/empty state).
+- **ProjectDetailView** - judul, meta, badge, catatan tim (`team`), preview iframe (atau panel tautan demo), tautan GitHub, navigasi project sebelumnya/berikutnya; fallback `NotFoundView` jika slug tidak ada. `longDescription` dan `role` tidak dirender lagi.
+- **AboutView** - kartu profil (`ProfilePhoto`, fakta), tombol **Hubungi via Email** (WA dihapus) → **composer Gmail dengan draf kolaborasi** di tab baru (Update 6), bio, skills, CTA kontak.
+- **ContactView** - kartu Email/GitHub/Instagram **+ `ContactForm`**. Kartu status kolaborasi dan catatan tambahan tetap dihapus.
+- **NotFoundView** - kode 404 besar + tombol beranda/project.
 
 `App.vue` membungkus router-view dengan transition `route-fade` `mode="out-in"` dan `key=route.fullPath`.
 
@@ -284,7 +283,7 @@ Web App URL Apps Script **sudah terisi** di `src/data/site.json` → `contact.sc
 - `bun run preview` dilayani di `http://127.0.0.1:4174` (port `4173` dipakai proses preview lain di lingkungan ini).
 - Cek HTTP: `/`, `/project`, `/project/absensi-irma`, `/about`, `/contact`, `/tidak-ada`, `/favicon.svg`, `/images/avatar.svg` semuanya `200`.
 - Render headless Chrome: teks kunci dan `<title>` dinamis benar di kesepuluh route (`Halo, saya`, `Semua project`, 5 halaman detail project, `Tentang Saya`, `Mari terhubung`, `Halaman tidak ditemukan`).
-- **Uji Update 1 via Chrome DevTools Protocol — SEMUA LULUS (25 assertion, 0 exception)**:
+- **Uji Update 1 via Chrome DevTools Protocol - SEMUA LULUS (25 assertion, 0 exception)**:
   - footer hanya berisi hak cipta, tanpa "Dibangun dengan ...";
   - `body` background terang = `rgb(247, 248, 250)` (off-white, bukan putih murni);
   - `data-parallax="on"`, `--scroll-y=900px`, `--scroll-progress > 0` setelah scroll;
@@ -293,44 +292,44 @@ Web App URL Apps Script **sudah terisi** di `src/data/site.json` → `contact.sc
   - reveal card: sebelum scroll hanya `1/6` project tampil, setelah scroll `6/6` dengan opacity `1`;
   - search `Vue` → 4 project (fitur pencarian kemudian dihapus di Revisi 1), toggle tema → `dark` tersimpan, menu mobile → `aria-expanded="true"`, copy email → toast;
   - reduced motion: `data-parallax="off"` dan seluruh `[data-reveal]` langsung opacity `1`.
-- **Uji Update 2 via Chrome DevTools Protocol — SEMUA LULUS (30 assertion, 0 exception)**:
+- **Uji Update 2 via Chrome DevTools Protocol - SEMUA LULUS (30 assertion, 0 exception)**:
   - footer `text-align: center` dan tetap hanya berisi hak cipta;
   - detail "Absensi Irma" merender tepat satu `<iframe>` dengan `src` `https://absensi-irma-smkn4.netlify.app`, tanpa panel tautan;
   - detail "Cuaca Pintar" tanpa iframe, fallback memakai `demoUrl` dan tombol "Buka project";
   - detail tidak lagi merender `longDescription` dan `role`;
   - halaman kontak hanya 3 kartu (Email/GitHub/Instagram), tanpa kartu "Tersedia untuk kolaborasi" dan tanpa WhatsApp;
-  - regresi Update 1: background off-white, parallax, reveal, search (fitur pencarian kemudian dihapus di Revisi 1), dark mode, menu mobile, copy email, reduced motion — semuanya tetap lolos.
-- **Uji Update 3 via Chrome DevTools Protocol — SEMUA LULUS (51 assertion, 0 exception)**:
+  - regresi Update 1: background off-white, parallax, reveal, search (fitur pencarian kemudian dihapus di Revisi 1), dark mode, menu mobile, copy email, reduced motion - semuanya tetap lolos.
+- **Uji Update 3 via Chrome DevTools Protocol - SEMUA LULUS (51 assertion, 0 exception)**:
   - tepat 5 kartu dengan judul dan tautan demo sesuai TASKS; tidak ada `example.com` / `github.com/username`;
   - kelima thumbnail SVG baru termuat (`naturalWidth > 0`);
   - detail: iframe untuk Absensi, Catatan, Buku Tamu, dan MTs; Museum memakai panel tautan karena domain tidak resolvable;
   - project MTs menampilkan catatan "Dikerjakan bersama tim TEFA" pada kartu dan detail; pencarian `TEFA` → 1 project (fitur pencarian kemudian dihapus di Revisi 1);
   - typo lama (`fnansial`, deskripsi cuaca/kasir) hilang; highlight beranda = `5`;
-  - regresi Update 1 & 2: parallax, reveal 1/5 → 5/5, dark mode, menu mobile, copy email, footer center, reduced motion — semuanya tetap lolos.
-- **Uji Update 4 via Chrome DevTools Protocol — SEMUA LULUS (44 assertion, 0 exception)** (fitur starburst/kartu link pada uji ini kemudian diganti di Update 5):
+  - regresi Update 1 & 2: parallax, reveal 1/5 → 5/5, dark mode, menu mobile, copy email, footer center, reduced motion - semuanya tetap lolos.
+- **Uji Update 4 via Chrome DevTools Protocol - SEMUA LULUS (44 assertion, 0 exception)** (fitur starburst/kartu link pada uji ini kemudian diganti di Update 5):
   - light `--bg #E5E4E2` / dark `--bg #000000` (`--surface #0d0d0d`), tema tersimpan di `portfolio-theme`;
   - `AvatarBurst` berputar (`burst-spin`) di beranda **dan** tentang dengan foto `zaki.jpg` tetap tampil;
   - 0 `<img>` pada 5 kartu project, kelima area atas kartu berupa link `https://...` lengkap dengan domain; file cover SVG sudah tidak ada;
   - form berisi 5 kolom (4 wajib + `keperluan` opsional), tombol disabled sampai valid; email salah → `aria-invalid="true"` + animasi `shake` + tombol tetap disabled;
   - submit → tombol disabled, label "Mengirim...", spinner + `aria-busy="true"`; setelah balasan mock Apps Script → "Terkirim", centang, feedback sukses, data (nama/email/alamat/deskripsi) tercatat di Sheet simulasi;
   - balasan `ok: false` → feedback error dan tombol "Coba lagi" aktif;
-  - regresi: footer center, parallax (`--scroll-y`/`--scroll-progress`), reveal 1/5 → 5/5, menu mobile, reduced motion (termasuk rotasi starburst dimatikan) — semuanya tetap lolos.
-- **Uji Update 5 via Chrome DevTools Protocol — SEMUA LULUS (32 assertion, 0 exception)**:
+  - regresi: footer center, parallax (`--scroll-y`/`--scroll-progress`), reveal 1/5 → 5/5, menu mobile, reduced motion (termasuk rotasi starburst dimatikan) - semuanya tetap lolos.
+- **Uji Update 5 via Chrome DevTools Protocol - SEMUA LULUS (32 assertion, 0 exception)**:
   - 0 elemen `.burst` / animasi `burst-spin`; foto beranda & tentang berupa tombol `zoom-in` dengan label "Perbesar foto …";
   - klik foto → dialog `aria-modal="true"` memuat `zaki.jpg` ukuran penuh + caption, scroll terkunci, fokus pindah ke tombol tutup; Esc/backdrop/tombol tutup menutup modal dan memulihkan fokus + scroll;
   - kelima kartu di `/project` (dan 3 kartu unggulan di beranda) memuat `<iframe loading="lazy">` dengan `src` = link website masing-masing; Museum yang tanpa `embedUrl` memakai `demoUrl`; 0 `.thumb-link` lama dan 0 `<img>` project;
   - 3 ikon SVG merek asli di kontak (Gmail/GitHub/Instagram) dengan warna `#EA4335`, gradasi 5 stop, dan path lengkap; tanpa placeholder `@`/`GH`/`IG`;
   - regresi: validasi form + Error shake, footer center, parallax, dark mode, reveal 1/5 → 5/5, menu mobile, reduced motion, dan zoom foto tetap bekerja saat reduced motion.
-- **Uji Update 6 via Chrome DevTools Protocol — SEMUA LULUS (34 assertion, 0 exception)**:
+- **Uji Update 6 via Chrome DevTools Protocol - SEMUA LULUS (34 assertion, 0 exception)**:
   - default `data-theme="dark"` + `body` `rgb(0,0,0)` + `localStorage` `dark` walaupun OS meminta light; `theme-color` `#000000`; toggle ke light dan preferensinya tetap tersimpan;
   - tombol "Hubungi via Email" di Tentang → `mail.google.com/mail/?view=cm&fs=1` dengan `to`, subjek "Ingin bekerja sama / kolaborasi", draf salam + ajakan kolaborasi, dibuka `_blank`/`noopener`;
   - mobile 390px: foto `top 121 / bottom 433` berada di atas teks `top 497`;
   - 6 kartu project, KadoinKlik paling atas dengan iframe `kadoinklik.itforfun.my.id`, deskripsi kartu/iframe detail menyebut kartu ucapan + photobooth, pencarian `photobooth` → 1 hasil (fitur pencarian kemudian dihapus di Revisi 1), highlight beranda = `6`;
   - form: shake aktif sebelum kirim & setelah kembali idle; submit → "Mengirim..." + spinner → "Terkirim" + feedback sukses; kolom kosong **tanpa** `is-invalid`/`is-shaking`/`.field-error`, blur saat sukses tidak memicu shake; balasan `ok:false` → "Coba lagi" + error feedback tanpa shake; payload terekam di mock endpoint;
-  - regresi: zoom foto, 3 ikon merek, footer center, parallax, reveal 1/6 → 6/6, menu mobile, reduced motion — semuanya tetap lolos.
-- **Uji logika Apps Script via mock Google services — SEMUA LULUS (13 assertion)**: `doGet` JSONP sukses, header + satu baris di Sheet1, `insertSheet` tidak pernah dipanggil, sheet berisi tidak ditambah header, notifikasi Telegram + email aktif, notifikasi gagal tetap menyimpan & balas `ok`, email invalid ditolak, `doPost` JSON sukses. `node --check` pada `Code.gs` juga lulus.
+  - regresi: zoom foto, 3 ikon merek, footer center, parallax, reveal 1/6 → 6/6, menu mobile, reduced motion - semuanya tetap lolos.
+- **Uji logika Apps Script via mock Google services - SEMUA LULUS (13 assertion)**: `doGet` JSONP sukses, header + satu baris di Sheet1, `insertSheet` tidak pernah dipanggil, sheet berisi tidak ditambah header, notifikasi Telegram + email aktif, notifikasi gagal tetap menyimpan & balas `ok`, email invalid ditolak, `doPost` JSON sukses. `node --check` pada `Code.gs` juga lulus.
 - Revisi 1: pagination/filter/search/sort **tidak lagi dipakai** (kartu pencarian dihapus), jadi catatan pagination di atas tidak berlaku lagi.
-- **Uji Revisi 1 via Chrome DevTools Protocol — SEMUA LULUS (29 assertion, 0 exception)**:
+- **Uji Revisi 1 via Chrome DevTools Protocol - SEMUA LULUS (29 assertion, 0 exception)**:
   - default dark walau OS light + `theme-color` hitam;
   - mobile 390/360/640px: foto benar-benar terpusat (center = setengah viewport) dan tetap di atas teks;
   - halaman project: 0 `.filter-bar`, 0 `input[type="search"]`, 0 `.search-field`, 0 `.sort-field`, 0 `.chip`, 0 result count, 0 pagination; subtitle tidak lagi menyuruh mencari; 6 kartu terurut dengan KadoinKlik pertama; semua kartu tetap iframe realtime;
@@ -341,10 +340,10 @@ Web App URL Apps Script **sudah terisi** di `src/data/site.json` → `contact.sc
 
 ## 10. Catatan & Langkah Lanjutan
 
-1. **Data project sudah nyata**: 6 project beserta link produksi (Update 3 + KadoinKlik di Update 6). Gambar project sudah dihapus; sejak Update 5 kartu menampilkan iframe pratinjau langsung (bukan link teks). Identitas di `profile.json` masih bisa disempurnakan pemilik; highlight di `site.json` sudah angka `6`.
+1. **Data project sudah nyata**: 5 project (Update 8: KadoinKlik dihapus). 3 unggulan: Museum Karya, eGuestBook, Catatan Keuangan. Gambar project dihapus; kartu menampilkan iframe pratinjau langsung. Identitas di `profile.json` masih bisa disempurnakan pemilik; highlight di `site.json` sudah angka `5`.
 2. **Domain Museum**: `https://museumkaryasmkn4.web.id` kini bisa di-resolve dari lingkungan ini; domain aktif sejak Update 7. Tautan tetap disimpan, kartu menampilkan iframe pratinjau langsung (embedUrl), halaman detail juga menampilkan iframe langsung via `https://museumkaryasmkn4.web.id`.
 3. **Link eksternal lain**: Instagram/GitHub dan email memakai nilai yang sudah diisi; WhatsApp tidak tersedia sesuai permintaan. Ikon kontak kini memakai SVG merek asli (Update 5).
-4. **Tidak ada admin/CRUD**: perubahan konten dilakukan dengan mengedit JSON lalu build ulang — sesuai permintaan website statis.
+4. **Tidak ada admin/CRUD**: perubahan konten dilakukan dengan mengedit JSON lalu build ulang - sesuai permintaan website statis.
 5. **Form kontak & Apps Script (Update 4 + 6)**: Web App URL sudah terpasang di `site.json` → `contact.scriptUrl`. Pastikan Spreadsheet yang dipakai Web App memiliki `Sheet1` sebagai tab pertama: semua pesan ditulis ke sana sebagai satu baris baru, tanpa sheet baru. Jika mengubah `Code.gs`, deploy versi baru. Untuk notifikasi HP, isi Script properties `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (direkomendasikan) atau `NOTIFY_EMAIL`; panduan lengkap ada di `apps-script/README.md`. WhatsApp tetap tidak tersedia.
 6. **Iframe pratinjau (Update 5)**: beberapa website memblokir pembukaan di dalam iframe lewat header `X-Frame-Options` atau CSP `frame-ancestors`. Pratinjau tetap dirender untuk semua kartu sesuai permintaan; jika website menolak ditampilkan, pill domain + ↗ pada kartu dapat dipakai untuk membuka website di tab baru.
 7. **Revisi 1**: halaman project tidak lagi memakai pencarian/filter/sort/pagination; `FilterBar.vue` dan helper `getCategories`/`filterProjects` dihapus. Foto hero pada mobile terpusat penuh (`margin-inline: auto`).

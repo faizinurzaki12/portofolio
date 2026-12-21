@@ -25,7 +25,7 @@ export function useProjects() {
   }
 
   function formatDate(value) {
-    if (!value) return '—'
+    if (!value) return '-'
     return new Date(value).toLocaleDateString('id-ID', {
       day: 'numeric',
       month: 'long',

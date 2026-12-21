@@ -115,3 +115,14 @@
   - absensi irma
 - nah itu proyek unggulannya
 - dan perbaiki card proyek detail yang museum karya sekarang udah online domainnya.
+
+## Update 8 
+- proyek unggulan cuman 3:
+  - museum karya 
+  - egustbook 
+  - catatan keuangan 
+
+- dan hapus proyek kadoinklik,itforfun.my.id nya 
+- jadi proyek cuman 5 
+- terus hapus yang ada garis kayak gini -- semuanya di hapus 
+- lalu di bagian tentang dan sedikit saya yang deskripsinya saya kasih tau bahwa saya tidak hanya mempelajari vue js ataupun pocketbase tapi saya juga memelajari laravel + vue js + Nuxt js + Pocektbase dan dibidang DevOps juga.

@@ -37,7 +37,7 @@ function invalid(key) {
 }
 
 function touch(key) {
-  // Setelah pesan dikirim, kolom kosong bukan lagi "Error shake" — cukup tampil normal.
+  // Setelah pesan dikirim, kolom kosong bukan lagi "Error shake", cukup tampil normal.
   if (status.value === 'loading' || status.value === 'success') return
   touched[key] = true
   if (invalid(key)) shake(key)

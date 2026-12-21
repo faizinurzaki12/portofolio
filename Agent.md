@@ -1,4 +1,4 @@
-# Agent.md — Design Brief & Project Rules
+# Agent.md - Design Brief & Project Rules
 
 File ini menjadi panduan desain dan perilaku agen untuk project **MyPortfolio** setelah migrasi ke Vue + Bun.
 
@@ -10,11 +10,11 @@ File ini menjadi panduan desain dan perilaku agen untuk project **MyPortfolio** 
 | Bahasa kode | JavaScript (ES modules), tanpa TypeScript |
 | Sifat website | **Frontend sepenuhnya statis**: tidak ada backend di repo, tidak ada Supabase, tidak ada panel admin. Form kontak memakai Google Apps Script eksternal |
 | Sumber konten | JSON di repository: `src/data/profile.json`, `projects.json`, `site.json` |
-| Hosting | **Netlify saja** — router mode `history`, dengan rewrite ke `index.html` |
+| Hosting | **Netlify saja** - router mode `history`, dengan rewrite ke `index.html` |
 | Halaman | Beranda, Project, Detail Project, Tentang, Kontak (kartu kontak **+ form Apps Script**), 404 |
 | Gaya desain | **Minimalis Modern** |
 
-## 2. Arah Visual — Minimalis Modern
+## 2. Arah Visual - Minimalis Modern
 
 Karakter: bersih, lega, profesional, tetap dekat dengan identitas lama (navy `#2c3e50`), tanpa dekorasi berlebihan. Fokus pada hierarki teks, whitespace, dan detail interaksi yang halus.
 
@@ -30,7 +30,7 @@ Karakter: bersih, lega, profesional, tetap dekat dengan identitas lama (navy `#2
 - Teks muted: `#6b7280`
 - Border: `#d6d5d2`
 
-**Gelap — default sejak Update 6 (`[data-theme="dark"]`)**
+**Gelap - default sejak Update 6 (`[data-theme="dark"]`)**
 - Background: `#000000` (hitam umum)
 - Surface: `#0d0d0d`
 - Surface kartu: `#151515`
@@ -49,7 +49,7 @@ Karakter: bersih, lega, profesional, tetap dekat dengan identitas lama (navy `#2
 - Spacing scale: `4, 8, 12, 16, 24, 32, 48, 64, 96` px.
 - Radius: `8px` (kecil), `12px` (kartu), `999px` (pill).
 - Shadow: sangat halus, `0 6px 24px rgba(15, 23, 42, 0.06)`.
-- Transisi: `150–250ms ease`, hindari gerakan tajam.
+- Transisi: `150-250ms ease`, hindari gerakan tajam.
 
 ## 3. Layout
 
@@ -69,18 +69,18 @@ Karakter: bersih, lega, profesional, tetap dekat dengan identitas lama (navy `#2
 
 ## 5. Prinsip Interaksi
 
-- Revisi 1: halaman project **tanpa kartu pencarian/filter/sorting** — cukup judul + semua kartu project (6 item) yang diurutkan berdasarkan tanggal terbaru. Komponen `FilterBar` dan helper filter dihapus.
+- Revisi 1: halaman project **tanpa kartu pencarian/filter/sorting** - cukup judul + semua kartu project (6 item) yang diurutkan berdasarkan tanggal terbaru. Komponen `FilterBar` dan helper filter dihapus.
 - Parallax halus pada latar dan hero melalui CSS var `--scroll-y` dari `useParallax.js`.
 - Reveal-on-scroll memakai `IntersectionObserver`, dengan stagger 70ms antar kartu project.
 - Copy email ke clipboard dengan feedback toast.
-- Tidak ada WhatsApp: kontak memakai kartu email, GitHub, Instagram, **dan form kontak**. Update 6: tombol **Hubungi via Email** di halaman Tentang membuka composer Gmail (`mail.google.com/mail/?view=cm&fs=1&to=...&su=...&body=...`) di tab baru dengan draf pesan bertema kolaborasi — bukan `mailto:`.
+- Tidak ada WhatsApp: kontak memakai kartu email, GitHub, Instagram, **dan form kontak**. Update 6: tombol **Hubungi via Email** di halaman Tentang membuka composer Gmail (`mail.google.com/mail/?view=cm&fs=1&to=...&su=...&body=...`) di tab baru dengan draf pesan bertema kolaborasi - bukan `mailto:`.
 - Back-to-top dan progress bar scroll.
 - Drawer navigasi mobile yang tertutup otomatis setelah pilih menu.
 - Update 6: tema **gelap adalah default** saat pertama kali (kecuali `localStorage` sudah berisi preferensi). Tidak lagi mengikuti `prefers-color-scheme` OS; `<meta name="theme-color">` = `#000000`. Dark mode tetap tersimpan di `localStorage` dengan kunci `portfolio-theme`.
 - Seluruh teks antarmuka **Bahasa Indonesia**.
 - Update 6: pada mobile, **foto tampil lebih dulu** di atas deskripsi hero (urutan DOM tetap bisa dibaca: teks lalu foto; visual diubah via CSS `grid-row`). Revisi 1: foto juga **benar-benar terpusat secara horizontal** di semua lebar mobile (`.hero-visual` memakai `margin-inline: auto`, bukan menempel kiri).
-- Data project sudah memakai **6 project nyata** (KadoinKlik — kartu ucapan + photobooth, Absensi Irma, Catatan Keuangan, Buku Tamu Digital, Museum SMKN 4 Tasikmalaya, Website Sekolah MTs Darussalam) diurutkan berdasarkan `date` DESC. Kalimat judul/deskripsi harus rapi dan konsisten; website MTs Darussalam tercatat sebagai pekerjaan tim bersama **tim TEFA**.
-- Form kontak: kolom **Nama, Email, Alamat, Deskripsi** wajib, **Keperluan** opsional. Tombol disabled sampai semua kolom wajib terisi dan format email benar; format salah memicu animasi *shake*. Update 6: animasi Error shake **hanya aktif sebelum/saat validasi awal** — setelah pesan berhasil dikirim, kolom dikosongkan dan blur pada kolom kosong tidak memicu shake/error lagi (status `success` → kembali aktif setelah status idle). Saat kirim: tombol disabled + "Mengirim..." dengan spinner, lalu berubah jadi "Terkirim" (Loading to success) disertai feedback. Gagal → feedback error dan tombol "Coba lagi" bisa diklik (juga tanpa shake).
+- Update 8: data project menjadi **5 project** (KadoinKlik dihapus). Unggulan 3: **Museum SMKN 4 Tasikmalaya**, **Buku Tamu Digital (eGuestBook)**, **Catatan Keuangan**. Lainnya: Absensi Irma, Website Sekolah MTs Darussalam. Diurutkan berdasarkan `date` DESC; website MTs Darussalam tercatat sebagai pekerjaan tim bersama **tim TEFA**.
+- Form kontak: kolom **Nama, Email, Alamat, Deskripsi** wajib, **Keperluan** opsional. Tombol disabled sampai semua kolom wajib terisi dan format email benar; format salah memicu animasi *shake*. Update 6: animasi Error shake **hanya aktif sebelum/saat validasi awal** - setelah pesan berhasil dikirim, kolom dikosongkan dan blur pada kolom kosong tidak memicu shake/error lagi (status `success` → kembali aktif setelah status idle). Saat kirim: tombol disabled + "Mengirim..." dengan spinner, lalu berubah jadi "Terkirim" (Loading to success) disertai feedback. Gagal → feedback error dan tombol "Coba lagi" bisa diklik (juga tanpa shake).
 - Form dikirim ke **Google Apps Script Web App** lewat JSONP karena website statis berbeda origin. Kode backend ada di `apps-script/Code.gs`; URL sudah terisi di `site.json` (`contact.scriptUrl`) atau bisa ditimpa env `VITE_CONTACT_SCRIPT_URL` saat build. Update 6: backend **selalu menulis ke sheet pertama (Sheet1)**, tidak pernah membuat sheet baru, header otomatis hanya bila sheet kosong. Notifikasi HP opsional lewat Telegram bot (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` sebagai Script properties) dan/atau email (`NOTIFY_EMAIL`); kegagalan notifikasi tidak menggagalkan penyimpanan. Panduan ada di `apps-script/README.md`.
 - Update 5: kartu kontak memakai **ikon merek asli** (Gmail merah `#EA4335`, GitHub mark, Instagram gradasi) berupa SVG inline `BrandIcon`, bukan inisial `@`/`GH`/`IG`.
 
