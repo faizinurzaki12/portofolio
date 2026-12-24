@@ -143,7 +143,6 @@ onBeforeUnmount(() => {
 <template>
   <div class="card form-card" v-reveal>
     <div class="form-heading">
-      <span class="eyebrow">{{ config.eyebrow }}</span>
       <h2>{{ config.title }}</h2>
       <p class="small muted">{{ config.subtitle }}</p>
     </div>

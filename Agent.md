@@ -58,8 +58,10 @@ Karakter: bersih, lega, profesional, tetap dekat dengan identitas lama (navy `#2
 - **Hero**: two-column di desktop (teks + foto), satu kolom di mobile; CTA primer + sekunder. Animasi starburst sudah dihapus (Update 5). Foto memakai `ProfilePhoto`: bisa diklik untuk dibuka dalam modal pembesaran (klik backdrop, tombol tutup, atau Esc untuk menutup; fokus dan scroll dikunci/dipulihkan). Sama juga di halaman Tentang.
 - **Section**: padding vertikal `96px` desktop / `64px` mobile.
 - **Grid project**: 3 kolom desktop, 2 tablet, 1 mobile; gap `24px`. Kartu **tanpa gambar**: area atas berupa `<iframe>` pratinjau langsung website (`embedUrl` atau `demoUrl`) untuk **semua** project. Pill kecil berisi domain + ↗ tetap tersedia sebagai cara membuka website di tab baru.
-- **Footer**: pola *sticky footer* seperti desain lama, sederhana, teks hak cipta **di tengah**.
-- **Detail project**: konten max-width `880px`, badge teknologi, preview lebar berupa **iframe** jika `embedUrl` tersedia, jika tidak tautan demo, lalu tautan repo. Jika ada field `team`, tampilkan catatan "Dikerjakan bersama …" di bawah deskripsi.
+- **Footer**: pola *sticky footer*. Update 9-12: hanya **teks hak cipta di tengah** (`© 2026 Zaki Nur Faizi. Semua hak dilindungi.`); **tanpa navbar/menu**, **tanpa identitas "Zaki" duplikat**, **tanpa email di kanan** (email sudah ada di halaman Kontak), dan tanpa brand generik "MyPortfolio".
+- **Highlight beranda (Update 12)**: `5 Project`, `12 Keahlian` (jumlah `profile.skills.length`, bukan filter/hapus skill), dan `100%` + `"Bisa kolaborasi dengan tim & adaptasi"` menggantikan "Statis & Cepat".
+- **Eyebrow / label**: Update 9 menghapus garis prefiks `--` pada `.eyebrow::before` di **semua halaman**, menghapus label "Portofolio Digital" dari hero, "Portofolio" dari halaman Project, dan "Form kontak" dari form kontak. Label lain ("Tentang Saya", "Kontak", "Karya Pilihan", dll.) tetap tampil tanpa garis.
+- **Detail project**: konten max-width `880px`, meta kategori/tanggal/**`role` jika ada**, badge teknologi, preview lebar berupa **iframe** jika `embedUrl` tersedia, jika tidak tautan demo, lalu tautan repo. Jika ada field `team`, tampilkan catatan "Dikerjakan bersama …" di bawah deskripsi. Update 13: `role` ditampilkan apa adanya (tanpa label tambahan), `longDescription` tetap tidak dirender.
 
 ## 4. Komponen & State
 
@@ -97,6 +99,8 @@ Karakter: bersih, lega, profesional, tetap dekat dengan identitas lama (navy `#2
 - Gambar project **tidak dipakai**: kartu menampilkan iframe website secara langsung. Yang tersisa di `public/images/` hanya foto profil (`zaki.jpg`) dan `avatar.svg` cadangan. Beberapa website memblokir embedding lewat `X-Frame-Options`/CSP; dalam kasus itu iframe tetap ada dan pill tautan domain menjadi jalan pintas ke website aslinya.
 - Form kontak mengirim data ke Google Apps Script milik sendiri (Google Sheet); jangan menyimpan URL/kredensial rahasia di kode selain Web App URL publik.
 
-## 8. Aturan Git
+## 8. Aturan Kerja & Git
 
+- **Setiap penambahan elemen, fitur, teks baru, atau perubahan di luar permintaan wajib ditanyakan dulu** kepada pemilik project (Update 12). Kerjakan hanya yang diminta: hapus/ubah sesuai instruksi, jangan menambah sesuatu atas inisiatif sendiri.
 - **Jangan** `git add`, `git commit`, atau `git push` tanpa konfirmasi eksplisit dari pemilik project.
+- **`project.md` tidak boleh di-push ke GitHub** (Update 13); sudah ada di `.gitignore` dan sudah di-untrack dengan `git rm --cached project.md` atas konfirmasi pemilik (berkas lokal tetap ada, perubahan hapus dari index belum di-commit).

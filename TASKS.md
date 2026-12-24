@@ -116,13 +116,50 @@
 - nah itu proyek unggulannya
 - dan perbaiki card proyek detail yang museum karya sekarang udah online domainnya.
 
-## Update 8 
-- proyek unggulan cuman 3:
-  - museum karya 
-  - egustbook 
-  - catatan keuangan 
+## Update 8
 
-- dan hapus proyek kadoinklik,itforfun.my.id nya 
-- jadi proyek cuman 5 
-- terus hapus yang ada garis kayak gini -- semuanya di hapus 
+- proyek unggulan cuman 3:
+  - museum karya
+  - egustbook
+  - catatan keuangan
+
+- dan hapus proyek kadoinklik,itforfun.my.id nya
+- jadi proyek cuman 5
+- terus hapus yang ada garis kayak gini -- semuanya di hapus
 - lalu di bagian tentang dan sedikit saya yang deskripsinya saya kasih tau bahwa saya tidak hanya mempelajari vue js ataupun pocketbase tapi saya juga memelajari laravel + vue js + Nuxt js + Pocektbase dan dibidang DevOps juga.
+
+## Update 9
+
+- tolong di hapus bagian ini Portofolio Digital
+- lalu hapus juga -- yang ada di semua page termasuk page lainnya juga jadi tidak memakai --
+- lalu di bagian footer saran untuk portofolio footer karna web portofolio ini saya akan kasih ke perusahaan.
+- dan di halaman project yang --portofolio itu dihapus saja.
+- dan di halaman tentang / about tentang saya hapus bagian ini nya saja --
+- dan di halaman kontak juga hapus bagian ini nya saja --
+- dan di halaman kontak ada form kontaknya itu dihapus saja bagian ininya --Form kontak
+
+## Update 10
+
+- hapus bagian footer dia ada menu navbar nya dihapus, kan sudah ada navbar di atas kenapa lo nambahin navbar dibawah?
+- hapus hapus
+- termasuk yang di tampilan mobile nya juga hapus navbar dibawahnya.
+
+## Update 11
+
+- hapus aja sekalian footer atas yang zaki, kan udah ada di atas
+- terus untuk skill sesuaikan dengan yang di tentang
+- udah pake footer bawah saja.
+
+## Update 12
+
+- saya suruh hitung skils saya bukan menghapus skils yang lainnya.
+- lalu footer cukup ditengah saja tanpa dengan email di kanan kan email sudah ada di kontak lo gimana sih
+- setiap lo nambahin sesuatu tanya gue dulu.
+- dan untuk yang 100% itu ganti dengann 'bisa kolaboarasi dengan team 100% adaptasi', buat dengan sesuai UX
+
+## Update 13
+
+- Personal portfolio website built with [Html / Css / Javascript] and [Boostrap CSS] to showcase my web development projects. Designed with a modern, responsive user interface and optimized for performance. ubah deskripsi ini sesuai dengan teknologi dan juga showcase portofolio saya buatkan dan simpan di project.md untuk deskripsi ini
+- lalu jangan push project.md ke github
+- untuk proyek di data json itu yang setiap ada role dia di tampilkan di halaman detailnya. supaya kalo emang tim pasti dia punya role
+- inget role ditampilkan doang jangan menambahkan yang selain saya perintahkan

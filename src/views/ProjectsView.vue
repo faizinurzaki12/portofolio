@@ -10,7 +10,6 @@ const { allProjects } = useProjects()
   <section class="section">
     <div class="container">
       <SectionHeading
-        eyebrow="Portofolio"
         title="Semua project"
         :subtitle="`Ada ${allProjects.length} project yang bisa Anda jelajahi.`"
       />

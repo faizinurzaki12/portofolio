@@ -93,10 +93,10 @@
       "Konten disusun agar mudah diperbarui dan tetap nyaman dibaca di berbagai ukuran layar, baik untuk calon pengunjung maupun warga sekolah sendiri."
     ],
     "technologies": [
-      "HTML",
-      "CSS",
+      "PHP",
+      "Laravel",
       "JavaScript",
-      "Bootstrap"
+      "Tailwind CSS"
     ],
     "tags": [
       "Museum",

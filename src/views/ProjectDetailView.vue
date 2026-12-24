@@ -32,6 +32,7 @@ const githubHref = computed(() => externalHref(project.value?.githubUrl))
         <div class="cluster meta">
           <span class="eyebrow">{{ project.category }}</span>
           <span class="small muted">{{ formatDate(project.date) }}</span>
+          <span v-if="project.role" class="small muted">{{ project.role }}</span>
         </div>
         <h1>{{ project.title }}</h1>
         <p class="lead muted">{{ project.description }}</p>

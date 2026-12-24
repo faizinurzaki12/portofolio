@@ -18,9 +18,8 @@
       "to": "/contact"
     }
   ],
-  "footerNote": "© 2026 MyPortfolio. Semua Hak Dilindungi.",
+  "footerNote": "© 2026 Zaki Nur Faizi. Semua hak dilindungi.",
   "hero": {
-    "eyebrow": "Portofolio Digital",
     "primaryCta": {
       "label": "Lihat Project",
       "to": "/project"
@@ -36,12 +35,12 @@
       "label": "Project"
     },
     {
-      "value": "9",
+      "value": "12",
       "label": "Keahlian"
     },
     {
       "value": "100%",
-      "label": "Statis & Cepat"
+      "label": "Bisa kolaborasi dengan tim & adaptasi"
     }
   ],
   "about": {
@@ -50,7 +49,6 @@
     "skillsTitle": "Keahlian Utama"
   },
   "contact": {
-    "eyebrow": "Form kontak",
     "title": "Kirim pesan",
     "subtitle": "Isi kolom di bawah ini dan saya akan membalas lewat email.",
     "scriptUrl": "https://script.google.com/macros/s/AKfycbzWL4Q0_Z2kmrKIE9ClEBKB27CG4OUu2kdf9Wut4Sjx5AIMwFK9rTKSe_CAjEo0OiBwsw/exec",

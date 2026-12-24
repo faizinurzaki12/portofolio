@@ -14,11 +14,9 @@ const featured = getFeaturedProjects(3)
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy" v-reveal>
-        <span class="eyebrow">{{ site.hero.eyebrow }}</span>
         <h1>Halo, saya <span class="accent">{{ profile.name }}</span></h1>
         <p class="hero-role">{{ profile.title }}</p>
         <p class="lead muted">{{ profile.tagline }}</p>
-
         <div class="cluster hero-actions">
           <router-link class="btn btn-primary" :to="site.hero.primaryCta.to">{{ site.hero.primaryCta.label }}</router-link>
           <router-link class="btn btn-outline" :to="site.hero.secondaryCta.to">{{ site.hero.secondaryCta.label }}</router-link>
